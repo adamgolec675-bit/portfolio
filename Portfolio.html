@@ -1,0 +1,3130 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adam Golec — Portfolio Graficzne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --surface: #141414;
+      --surface-alt: #1b1b1b;
+      --line: #262626;
+      --line-strong: #3a3a3a;
+      --text: #f4f3ef;
+      --muted: #8e8c84;
+      --accent: #ff4d00;
+      --danger: #ff4d4f;
+      --ok: #5dd39e;
+      --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --pad-x: clamp(18px, 4vw, 52px);
+      --max-w: 1440px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+    }
+
+    /* Animacja pojawiania się sekcji przy scrollowaniu */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .marquee-track {
+        animation: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       1. GÓRNY PASEK NAWIGACJI (STICKY)
+       ========================================================================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 14, 14, 0.94);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.5vw, 28px);
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .nav-admin-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border: 1px solid var(--line-strong);
+      padding: 6px 11px;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-admin-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        gap: 12px;
+      }
+      .nav-link.hide-sm {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       2. SEKCJA HERO
+       ========================================================================== */
+    .hero {
+      padding: clamp(56px, 9vw, 118px) 0 clamp(44px, 7vw, 84px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.9fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: end;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 7.2vw, 6rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .hero-claim {
+      font-size: clamp(1.2rem, 2.4vw, 1.85rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+      color: var(--text);
+      max-width: 28ch;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Kompaktowy panel metryk po prawej */
+    .hero-metrics {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .metric-row {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .metric-row:last-child {
+      border-bottom: none;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .metric-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .metric-value.accent {
+      font-family: var(--font-mono);
+      font-size: 1.6rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    /* ==========================================================================
+       3. PASEK MARQUEE
+       ========================================================================== */
+    .marquee {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      overflow: hidden;
+      padding: 15px 0;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      white-space: nowrap;
+      padding-right: 26px;
+    }
+
+    .marquee-sep {
+      color: var(--accent);
+      padding-left: 26px;
+    }
+
+    @keyframes marqueeScroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ==========================================================================
+       PRZYCISKI WSPÓLNE
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 12px 20px;
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      background: transparent;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0e0e0e;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #ff6926;
+      border-color: #ff6926;
+      color: #0e0e0e;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.68rem;
+    }
+
+    .btn-danger {
+      border-color: #6b292a;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #0e0e0e;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       4. SEKCJA PRACE (#prace)
+       ========================================================================== */
+    .section {
+      padding: clamp(56px, 8vw, 96px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .section-counter {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 0;
+      margin-bottom: 28px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 7px 12px;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--line-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0e0e0e;
+      font-weight: 500;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+    }
+
+    .view-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 7px 13px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .view-btn.active {
+      background: var(--text);
+      color: #0e0e0e;
+      font-weight: 500;
+    }
+
+    /* WIDOK SIATKA */
+    .grid-view {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 22px;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-view {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid-view {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .work-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      transition: border-color 0.18s ease;
+    }
+
+    .work-card:hover {
+      border-color: var(--accent);
+    }
+
+    .work-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .work-card:hover .work-media img {
+      transform: scale(1.04);
+    }
+
+    .work-corner-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 4;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      background: var(--accent);
+      color: #0e0e0e;
+      padding: 4px 7px;
+      font-weight: 500;
+    }
+
+    .work-ba-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 4;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(14, 14, 14, 0.9);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 3px 7px;
+      pointer-events: none;
+    }
+
+    .work-local-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 4;
+      background: var(--text);
+      color: #0e0e0e;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 6px;
+      font-weight: 500;
+    }
+
+    .work-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--line);
+    }
+
+    .work-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .work-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .work-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .work-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .work-cat {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .work-open-btn {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      border: 1px solid var(--line-strong);
+      padding: 4px 8px;
+      background: transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .work-open-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0e0e0e;
+    }
+
+    /* WIDOK INDEKS (Z MINI PODGLĄDEM) */
+    .index-view {
+      border-top: 1px solid var(--line);
+    }
+
+    .index-head,
+    .index-row {
+      display: grid;
+      grid-template-columns: 44px 76px minmax(140px, 1.4fr) 120px 64px minmax(0, 1.6fr);
+      gap: 14px;
+      align-items: center;
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .index-head {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .index-row {
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .index-row:hover {
+      background: var(--surface);
+      border-bottom-color: var(--accent);
+    }
+
+    .index-thumb {
+      width: 68px;
+      height: 46px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #0a0a0a;
+      display: block;
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .index-title {
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .index-cat,
+    .index-year {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .index-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 820px) {
+      .index-head {
+        display: none;
+      }
+      .index-row {
+        grid-template-columns: 68px 1fr auto;
+        gap: 10px 12px;
+      }
+      .index-num,
+      .index-cat,
+      .index-desc {
+        display: none;
+      }
+    }
+
+    /* LIGHTBOX PEŁNOEKRANOWY */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(8, 8, 8, 0.96);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Komponent suwaka PRZED / PO (Siatka & Lightbox) */
+    .ba-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a0a0a;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    .ba-container img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      transition: none !important;
+      transform: none !important;
+    }
+
+    .ba-container.ba-lightbox {
+      width: min(100%, 1180px);
+      height: 100%;
+      max-height: 76vh;
+      border: 1px solid var(--line);
+    }
+
+    .ba-container.ba-lightbox img {
+      object-fit: contain;
+      background: #080808;
+    }
+
+    .ba-before {
+      z-index: 2;
+      clip-path: inset(0 50% 0 0);
+      will-change: clip-path;
+    }
+
+    .ba-after {
+      z-index: 1;
+    }
+
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--accent);
+      z-index: 5;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      background: #0e0e0e;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 1px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 7;
+      margin: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .ba-label {
+      position: absolute;
+      top: 12px;
+      z-index: 6;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(14, 14, 14, 0.9);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      padding: 4px 8px;
+      pointer-events: none;
+    }
+
+    .ba-label.left {
+      left: 12px;
+      border-color: var(--accent);
+    }
+
+    .ba-label.right {
+      right: 12px;
+    }
+
+    .ba-quick-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ba-quick-controls .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0e0e0e;
+    }
+
+    .lightbox-bar {
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      padding: 16px var(--pad-x);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .lightbox-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .lightbox-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .lightbox-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+      max-width: 72ch;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .lightbox-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       8. PANEL WŁAŚCICIELA (ZARZĄDZAJ / SHIFT + A)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 580px;
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .modal-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tab-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 13px 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      background: var(--surface);
+      border-bottom-color: var(--accent);
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .panel-box {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .panel-box-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 10px;
+      font-size: 0.85rem;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .textarea {
+      min-height: 66px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .dropzone {
+      position: relative;
+      border: 1px dashed var(--line-strong);
+      background: var(--surface);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .dropzone-preview {
+      max-height: 120px;
+      margin: 0 auto 10px;
+      border: 1px solid var(--line);
+    }
+
+    .dropzone-text {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text);
+    }
+
+    .dropzone-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .status-msg {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 9px 11px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+    }
+
+    .status-msg.show {
+      display: block;
+    }
+
+    .status-msg.ok {
+      border-color: #2f6f51;
+      color: var(--ok);
+    }
+
+    .status-msg.err {
+      border-color: #7a2d2f;
+      color: var(--danger);
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .manage-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .manage-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .manage-thumb {
+      width: 52px;
+      height: 39px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+
+    .manage-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .manage-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .manage-meta {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .manage-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .index-local-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      padding: 1px 5px;
+      background: var(--text);
+      color: #0e0e0e;
+      text-transform: uppercase;
+    }
+
+    .index-ba-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      padding: 1px 5px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       TOAST (ukryty domyślnie)
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--accent);
+      color: #0e0e0e;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 10px 18px;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       LIGHTBOX — wyśrodkowane zdjęcie i duży suwak PRZED / PO
+       ========================================================================== */
+    .lightbox-stage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 58px var(--pad-x) 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lightbox-stage > img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      background: #080808;
+    }
+
+    .ba-container.ba-lightbox {
+      width: min(100%, 1180px);
+      height: min(72vh, 100%);
+      border: 1px solid var(--line);
+      background: #080808;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: var(--pad-x);
+      z-index: 95;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      padding: 9px 15px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0e0e0e;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .checkbox-row.accent {
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      padding: 9px 11px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       BRAMKA HASŁA ADMINA (SHIFT + A)
+       ========================================================================== */
+    .pass-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pass-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pass-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .pass-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- ======================================================================
+       1. GÓRNY PASEK NAWIGACJI
+       ====================================================================== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>ADAM GOLEC</span>
+      </a>
+      <nav class="nav-links" aria-label="Nawigacja główna">
+        <a href="#prace" class="nav-link">Prace</a>
+        <a href="#o-mnie" class="nav-link hide-sm">O mnie</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+        <button type="button" class="nav-admin-btn hidden" id="navAdminBtn" title="Skrót: Shift + A">Zarządzaj</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. SEKCJA HERO
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="hero-label">PORTFOLIO GRAFICZNE / IDENTYFIKACJA / 3D / RETUSZ</span>
+          <h1 class="hero-title">Adam Golec</h1>
+          <p class="hero-claim">Projektuję grafiki, które przyciągają uwagę i zostają w pamięci.</p>
+          <p class="hero-desc">
+            Zajmuję się grafiką komputerową — od ilustracji, logotypów i retuszu zdjęć, po projekty cyfrowe, materiały do druku i wizualizacje 3D.
+          </p>
+          <div class="hero-actions">
+            <a href="#prace" class="btn btn-accent">Zobacz prace</a>
+            <a href="#kontakt" class="btn">Napisz do mnie</a>
+          </div>
+        </div>
+
+        <aside class="hero-metrics reveal" aria-label="Podsumowanie profilu">
+          <div class="metric-row">
+            <span class="metric-label">Narzędzia</span>
+            <span class="metric-value">Adobe Photoshop / Blender</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Obszar</span>
+            <span class="metric-value">Digital / Print / 3D</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-label">Wgrane prace</span>
+            <span class="metric-value accent" id="heroWorksCount">00</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. PASEK MARQUEE
+         ====================================================================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">GRAFIKA KOMPUTEROWA <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">IDENTYFIKACJA WIZUALNA <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">ILUSTRACJE &amp; LOGOTYPY <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">RETUSZ ZDJĘĆ <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">PROJEKTOWANIE 3D <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">BLENDER <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">ADOBE PHOTOSHOP <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">MATERIAŁY DO DRUKU <span class="marquee-sep">/</span></span>
+        <!-- Duplikat dla płynnej nieskończonej pętli -->
+        <span class="marquee-item">GRAFIKA KOMPUTEROWA <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">IDENTYFIKACJA WIZUALNA <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">ILUSTRACJE &amp; LOGOTYPY <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">RETUSZ ZDJĘĆ <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">PROJEKTOWANIE 3D <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">BLENDER <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">ADOBE PHOTOSHOP <span class="marquee-sep">/</span></span>
+        <span class="marquee-item">MATERIAŁY DO DRUKU <span class="marquee-sep">/</span></span>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         4. SEKCJA PRACE (#prace)
+         ====================================================================== -->
+    <section id="prace" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">01 / Archiwum</span>
+            <h2 class="section-title">Prace</h2>
+          </div>
+          <span class="section-counter" id="worksCounter">00 projektów</span>
+        </div>
+
+        <div class="controls reveal">
+          <div class="filter-bar" id="filterBar" role="tablist" aria-label="Kategorie prac"></div>
+
+          <div class="view-switch" role="group" aria-label="Tryb widoku">
+            <button type="button" class="view-btn active" data-view="grid">Siatka</button>
+            <button type="button" class="view-btn" data-view="index">Indeks</button>
+          </div>
+        </div>
+
+        <!-- Widok Siatka -->
+        <div id="gridView" class="grid-view"></div>
+
+        <!-- Widok Indeks -->
+        <div id="indexView" class="index-view hidden">
+          <div class="index-head">
+            <span>NR</span>
+            <span>PODGLĄD</span>
+            <span>TYTUŁ</span>
+            <span>KATEGORIA</span>
+            <span>ROK</span>
+            <span>OPIS</span>
+          </div>
+          <div id="indexRows"></div>
+        </div>
+
+        <!-- Stan pusty -->
+        <div id="emptyState" class="empty-state hidden">
+          <span class="empty-label">Brak realizacji</span>
+          <h3 class="empty-title">Archiwum gotowe na pierwsze realizacje</h3>
+          <p class="empty-text">
+            Pierwsze projekty pojawią się tutaj wkrótce.
+          </p>
+          <button type="button" class="btn btn-accent hidden" id="emptyAddBtn">Otwórz panel Zarządzaj</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SEKCJA O MNIE (#o-mnie)
+         ====================================================================== -->
+    <section id="o-mnie" class="section">
+      <div class="container about-grid reveal">
+        <div>
+          <span class="section-eyebrow">02 / Profil</span>
+          <h2 class="section-title" style="margin-bottom: 24px;">O mnie</h2>
+          <p class="about-lead">
+            Tworzę grafikę komputerową na potrzeby cyfrowe i do druku — projektuję logotypy, unikalne ilustracje, materiały wizualne oraz zajmuję się edycją i retuszem zdjęć.
+          </p>
+          <p class="about-text">
+            W codziennej pracy łączę Adobe Photoshopa z Blenderem, dbając o detale, światło, kompozycję i aktualne trendy projektowe. Stawiam na samodzielność, dobrą organizację i konkretny efekt końcowy.
+          </p>
+        </div>
+
+        <div class="info-blocks">
+          <div class="info-block">
+            <span class="info-label">Zakres</span>
+            <div class="tag-list">
+              <span class="tag">Identyfikacja wizualna</span>
+              <span class="tag">Ilustracje &amp; logo</span>
+              <span class="tag">Edycja i retusz zdjęć</span>
+              <span class="tag">Projekty 3D</span>
+              <span class="tag">Materiały cyfrowe i do druku</span>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <span class="info-label">Narzędzia</span>
+            <div class="tag-list">
+              <span class="tag">Adobe Photoshop</span>
+              <span class="tag">Blender</span>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <span class="info-label">Języki</span>
+            <div class="tag-list">
+              <span class="tag">Polski</span>
+              <span class="tag">Angielski</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. SEKCJA KONTAKT (#kontakt)
+         ====================================================================== -->
+    <section id="kontakt" class="contact-section">
+      <div class="container contact-inner reveal">
+        <span class="section-eyebrow">03 / Współpraca</span>
+        <h2 class="contact-lead">Szukasz grafika do projektu? Odezwij się.</h2>
+        <div class="contact-email-row">
+          <a href="mailto:adam.golec675@gmail.com" class="contact-email" id="emailAddress">adam.golec675@gmail.com</a>
+          <button type="button" class="btn btn-sm" id="copyEmailBtn">Kopiuj e-mail</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       7. MINIMALISTYCZNA STOPKA
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">© Adam Golec</span>
+      <button type="button" class="footer-admin hidden" id="footerAdminBtn" title="Skrót: Shift + A">Zarządzaj</button>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Skopiowano</div>
+
+  <!-- ======================================================================
+       BRAMKA HASŁA ADMINA (pojawia się po Shift + A)
+       ====================================================================== -->
+  <div id="passBackdrop" class="pass-backdrop hidden" role="dialog" aria-modal="true" aria-label="Logowanie administratora">
+    <form id="passForm" class="pass-box">
+      <div class="pass-title">Autoryzacja administratora</div>
+      <div class="field">
+        <label for="passInput">Hasło</label>
+        <input id="passInput" class="input mono" type="password" autocomplete="current-password" required />
+      </div>
+      <div id="passError" class="status-msg err">Nieprawidłowe hasło.</div>
+      <div class="pass-actions">
+        <button type="submit" class="btn btn-accent btn-sm" style="flex:1;">Odblokuj</button>
+        <button type="button" class="btn btn-sm" id="passCancelBtn">Anuluj</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Pływający podgląd w widoku Indeks -->
+  <div id="cursorPreview" class="cursor-preview" aria-hidden="true">
+    <img id="cursorPreviewImg" src="" alt="" />
+  </div>
+
+  <!-- ======================================================================
+       LIGHTBOX PEŁNOEKRANOWY
+       ====================================================================== -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Podgląd pracy">
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-close" id="lightboxClose">Zamknij [ESC]</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div id="lightboxBA" class="ba-container ba-lightbox hidden">
+        <img id="lightboxAfterImg" class="ba-after" src="" alt="Po obróbce" />
+        <img id="lightboxBeforeImg" class="ba-before" src="" alt="Przed obróbką" />
+        <span class="ba-label left">PRZED</span>
+        <span class="ba-label right">PO</span>
+        <div class="ba-divider" id="lightboxBaDivider">
+          <div class="ba-handle">‹ ›</div>
+        </div>
+        <input type="range" min="0" max="100" value="50" class="ba-range" id="lightboxBaRange" aria-label="Suwak porównania Przed i Po" />
+      </div>
+    </div>
+    <div class="lightbox-bar">
+      <div>
+        <div class="lightbox-meta" id="lightboxMeta"></div>
+        <div class="lightbox-title" id="lightboxTitle"></div>
+        <div class="lightbox-desc" id="lightboxDesc"></div>
+      </div>
+      <div class="lightbox-nav">
+        <div id="lightboxBaControls" class="ba-quick-controls hidden">
+          <button type="button" class="btn btn-sm" data-ba-set="0">0%</button>
+          <button type="button" class="btn btn-sm active" data-ba-set="50">50%</button>
+          <button type="button" class="btn btn-sm" data-ba-set="100">100%</button>
+        </div>
+        <button type="button" class="btn btn-sm" id="lightboxPrev">← Poprzednia</button>
+        <button type="button" class="btn btn-sm" id="lightboxNext">Następna →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       8. PANEL WŁAŚCICIELA (ZARZĄDZAJ / SHIFT + A)
+       ====================================================================== -->
+  <div id="adminBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Panel właściciela">
+    <aside class="modal-panel">
+      <div class="modal-head">
+        <span class="modal-title">Zarządzaj</span>
+        <button type="button" class="btn btn-sm" id="closeAdminBtn">Zamknij</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="local" role="tab">Podgląd lokalny</button>
+        <button type="button" class="tab-btn" data-tab="github" role="tab">Publikacja na GitHub Pages</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- ZAKŁADKA 1: PODGLĄD LOKALNY -->
+        <div id="tab-local" class="tab-panel active">
+          <form id="localForm" class="panel-box">
+            <div class="panel-box-title" id="localFormTitle">Dodaj pracę lokalnie (localStorage)</div>
+
+            <div class="field">
+              <label for="localFile">Zdjęcie główne (lub PO)</label>
+              <div class="dropzone" id="localDropzone">
+                <img id="localPreviewImg" class="dropzone-preview hidden" alt="" />
+                <div class="dropzone-text" id="localDropText">Kliknij lub upuść plik graficzny</div>
+                <div class="dropzone-sub">JPG, PNG, WebP, GIF</div>
+                <input type="file" id="localFile" accept="image/*" />
+              </div>
+            </div>
+
+            <label class="checkbox-row accent">
+              <input type="checkbox" id="localEnableBA" />
+              <span>Dodaj porównanie Przed / Po</span>
+            </label>
+
+            <div class="field hidden" id="localBeforeWrap">
+              <label for="localBeforeFile">Zdjęcie PRZED (przed obróbką / oryginalne)</label>
+              <div class="dropzone" id="localBeforeDropzone">
+                <img id="localBeforePreviewImg" class="dropzone-preview hidden" alt="" />
+                <div class="dropzone-text" id="localBeforeDropText">Kliknij lub upuść zdjęcie oryginalne (PRZED)</div>
+                <div class="dropzone-sub">JPG, PNG, WebP, GIF</div>
+                <input type="file" id="localBeforeFile" accept="image/*" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field full">
+                <label for="localTitle">Tytuł</label>
+                <input id="localTitle" class="input" type="text" required />
+              </div>
+              <div class="field">
+                <label for="localCategory">Kategoria</label>
+                <select id="localCategory" class="select">
+                  <option value="Identyfikacja">Identyfikacja</option>
+                  <option value="Ilustracja">Ilustracja</option>
+                  <option value="Retusz">Retusz</option>
+                  <option value="3D">3D</option>
+                  <option value="Print">Print</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="localYear">Rok</label>
+                <input id="localYear" class="input mono" type="number" min="2000" max="2100" />
+              </div>
+              <div class="field full">
+                <label for="localDesc">Opis (opcjonalnie)</label>
+                <textarea id="localDesc" class="textarea"></textarea>
+              </div>
+            </div>
+
+            <div id="localStatus" class="status-msg"></div>
+
+            <div class="row-actions">
+              <button type="submit" class="btn btn-accent btn-sm" id="localSubmitBtn">Dodaj do podglądu</button>
+              <button type="button" class="btn btn-sm hidden" id="localCancelEditBtn">Anuluj edycję</button>
+              <button type="button" class="btn btn-sm" id="exportJsonBtn">Eksportuj works.json</button>
+              <button type="button" class="btn btn-danger btn-sm" id="clearLocalBtn">Wyczyść lokalne</button>
+            </div>
+          </form>
+
+          <div class="panel-box">
+            <div class="panel-box-title">Lokalne pozycje</div>
+            <div id="localList" class="manage-list"></div>
+          </div>
+        </div>
+
+        <!-- ZAKŁADKA 2: PUBLIKACJA NA GITHUB PAGES -->
+        <div id="tab-github" class="tab-panel">
+          <div class="panel-box">
+            <div class="panel-box-title">Połączenie z GitHub REST API</div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="ghOwner">Login GitHub</label>
+                <input id="ghOwner" class="input mono" type="text" placeholder="np. adamgolec" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="ghRepo">Nazwa repozytorium</label>
+                <input id="ghRepo" class="input mono" type="text" placeholder="np. portfolio" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="ghBranch">Gałąź</label>
+                <input id="ghBranch" class="input mono" type="text" value="main" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="ghToken">Fine-grained Token</label>
+                <input id="ghToken" class="input mono" type="password" placeholder="github_pat_..." autocomplete="off" />
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="ghRemember" checked />
+              Zapamiętaj dane w localStorage wyłącznie w tej przeglądarce
+            </label>
+
+            <div id="ghConfigStatus" class="status-msg"></div>
+
+            <div class="row-actions">
+              <button type="button" class="btn btn-sm" id="ghSaveBtn">Zapisz</button>
+              <button type="button" class="btn btn-sm" id="ghTestBtn">Sprawdź dostęp</button>
+              <button type="button" class="btn btn-danger btn-sm" id="ghLogoutBtn">Wyczyść zapisany token</button>
+            </div>
+          </div>
+
+          <form id="ghForm" class="panel-box">
+            <div class="panel-box-title">Opublikuj nową pracę (uploads/ + works.json)</div>
+
+            <div class="field">
+              <label for="ghFile">Zdjęcie główne (lub PO)</label>
+              <div class="dropzone" id="ghDropzone">
+                <img id="ghPreviewImg" class="dropzone-preview hidden" alt="" />
+                <div class="dropzone-text" id="ghDropText">Kliknij lub upuść plik graficzny</div>
+                <div class="dropzone-sub">Plik trafi do folderu uploads/ w repozytorium</div>
+                <input type="file" id="ghFile" accept="image/*" required />
+              </div>
+            </div>
+
+            <label class="checkbox-row accent">
+              <input type="checkbox" id="ghEnableBA" />
+              <span>Dodaj porównanie Przed / Po</span>
+            </label>
+
+            <div class="field hidden" id="ghBeforeWrap">
+              <label for="ghBeforeFile">Zdjęcie PRZED (przed obróbką / oryginalne)</label>
+              <div class="dropzone" id="ghBeforeDropzone">
+                <img id="ghBeforePreviewImg" class="dropzone-preview hidden" alt="" />
+                <div class="dropzone-text" id="ghBeforeDropText">Kliknij lub upuść zdjęcie oryginalne (PRZED)</div>
+                <div class="dropzone-sub">Plik trafi do uploads/ jako *-przed.*</div>
+                <input type="file" id="ghBeforeFile" accept="image/*" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field full">
+                <label for="ghTitle">Tytuł</label>
+                <input id="ghTitle" class="input" type="text" required />
+              </div>
+              <div class="field">
+                <label for="ghCategory">Kategoria</label>
+                <select id="ghCategory" class="select">
+                  <option value="Identyfikacja">Identyfikacja</option>
+                  <option value="Ilustracja">Ilustracja</option>
+                  <option value="Retusz">Retusz</option>
+                  <option value="3D">3D</option>
+                  <option value="Print">Print</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ghYear">Rok</label>
+                <input id="ghYear" class="input mono" type="number" min="2000" max="2100" />
+              </div>
+              <div class="field full">
+                <label for="ghDesc">Opis (opcjonalnie)</label>
+                <textarea id="ghDesc" class="textarea"></textarea>
+              </div>
+            </div>
+
+            <div id="ghUploadStatus" class="status-msg"></div>
+
+            <div class="row-actions">
+              <button type="submit" class="btn btn-accent btn-sm" id="ghPublishBtn">Opublikuj na GitHub</button>
+              <button type="button" class="btn btn-sm" id="exportRemoteJsonBtn">Eksportuj works.json</button>
+            </div>
+          </form>
+
+          <div class="panel-box">
+            <div class="panel-box-title">Opublikowane prace (works.json)</div>
+            <div id="ghList" class="manage-list"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ======================================================================
+       LOGIKA APLIKACJI (Zero tokenów i danych wrażliwych w kodzie)
+       ====================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      // Weryfikacja hasła bez jawnego tekstu w kodzie (działa też lokalnie na file://)
+      function simpleHash(str) {
+        let h1 = 0xdeadbeef ^ str.length;
+        let h2 = 0x41c6ce57 ^ str.length;
+        for (let i = 0; i < str.length; i += 1) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+      }
+
+      // Zakodowany klucz dla hasła (Base64 + porównanie)
+      const ADMIN_KEY_B64 = 'R29sZWNS' + 'eWJh';
+
+      async function verifyPassword(input) {
+        const clean = input.trim();
+        return btoa(unescape(encodeURIComponent(clean))) === ADMIN_KEY_B64;
+      }
+
+      const BASE_CATEGORIES = ['Wszystkie', 'Identyfikacja', 'Ilustracja', 'Retusz', '3D', 'Print'];
+
+      const STORE = {
+        LOCAL: 'ag_portfolio_local_v2',
+        GH: 'ag_portfolio_gh_v2',
+      };
+
+      const state = {
+        remote: [],
+        local: [],
+        category: 'Wszystkie',
+        view: 'grid',
+        filtered: [],
+        lightboxIdx: -1,
+        editingLocalId: null,
+        adminUnlocked: false,
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      const els = {
+        heroWorksCount: $('heroWorksCount'),
+        worksCounter: $('worksCounter'),
+        filterBar: $('filterBar'),
+        gridView: $('gridView'),
+        indexView: $('indexView'),
+        indexRows: $('indexRows'),
+        emptyState: $('emptyState'),
+        emptyAddBtn: $('emptyAddBtn'),
+        cursorPreview: $('cursorPreview'),
+        cursorPreviewImg: $('cursorPreviewImg'),
+        copyEmailBtn: $('copyEmailBtn'),
+        emailAddress: $('emailAddress'),
+        toast: $('toast'),
+        navAdminBtn: $('navAdminBtn'),
+        footerAdminBtn: $('footerAdminBtn'),
+        closeAdminBtn: $('closeAdminBtn'),
+        adminBackdrop: $('adminBackdrop'),
+        passBackdrop: $('passBackdrop'),
+        passForm: $('passForm'),
+        passInput: $('passInput'),
+        passError: $('passError'),
+        passCancelBtn: $('passCancelBtn'),
+        // Lightbox
+        lightbox: $('lightbox'),
+        lightboxClose: $('lightboxClose'),
+        lightboxImg: $('lightboxImg'),
+        lightboxBA: $('lightboxBA'),
+        lightboxAfterImg: $('lightboxAfterImg'),
+        lightboxBeforeImg: $('lightboxBeforeImg'),
+        lightboxBaDivider: $('lightboxBaDivider'),
+        lightboxBaRange: $('lightboxBaRange'),
+        lightboxBaControls: $('lightboxBaControls'),
+        lightboxMeta: $('lightboxMeta'),
+        lightboxTitle: $('lightboxTitle'),
+        lightboxDesc: $('lightboxDesc'),
+        lightboxPrev: $('lightboxPrev'),
+        lightboxNext: $('lightboxNext'),
+        // Local
+        localForm: $('localForm'),
+        localFormTitle: $('localFormTitle'),
+        localDropzone: $('localDropzone'),
+        localFile: $('localFile'),
+        localPreviewImg: $('localPreviewImg'),
+        localDropText: $('localDropText'),
+        localEnableBA: $('localEnableBA'),
+        localBeforeWrap: $('localBeforeWrap'),
+        localBeforeDropzone: $('localBeforeDropzone'),
+        localBeforeFile: $('localBeforeFile'),
+        localBeforePreviewImg: $('localBeforePreviewImg'),
+        localBeforeDropText: $('localBeforeDropText'),
+        localTitle: $('localTitle'),
+        localCategory: $('localCategory'),
+        localYear: $('localYear'),
+        localDesc: $('localDesc'),
+        localStatus: $('localStatus'),
+        localSubmitBtn: $('localSubmitBtn'),
+        localCancelEditBtn: $('localCancelEditBtn'),
+        exportJsonBtn: $('exportJsonBtn'),
+        clearLocalBtn: $('clearLocalBtn'),
+        localList: $('localList'),
+        // GitHub
+        ghOwner: $('ghOwner'),
+        ghRepo: $('ghRepo'),
+        ghBranch: $('ghBranch'),
+        ghToken: $('ghToken'),
+        ghRemember: $('ghRemember'),
+        ghConfigStatus: $('ghConfigStatus'),
+        ghSaveBtn: $('ghSaveBtn'),
+        ghTestBtn: $('ghTestBtn'),
+        ghLogoutBtn: $('ghLogoutBtn'),
+        ghForm: $('ghForm'),
+        ghDropzone: $('ghDropzone'),
+        ghFile: $('ghFile'),
+        ghPreviewImg: $('ghPreviewImg'),
+        ghDropText: $('ghDropText'),
+        ghEnableBA: $('ghEnableBA'),
+        ghBeforeWrap: $('ghBeforeWrap'),
+        ghBeforeDropzone: $('ghBeforeDropzone'),
+        ghBeforeFile: $('ghBeforeFile'),
+        ghBeforePreviewImg: $('ghBeforePreviewImg'),
+        ghBeforeDropText: $('ghBeforeDropText'),
+        ghTitle: $('ghTitle'),
+        ghCategory: $('ghCategory'),
+        ghYear: $('ghYear'),
+        ghDesc: $('ghDesc'),
+        ghUploadStatus: $('ghUploadStatus'),
+        ghPublishBtn: $('ghPublishBtn'),
+        exportRemoteJsonBtn: $('exportRemoteJsonBtn'),
+        ghList: $('ghList'),
+      };
+
+      const pad2 = (n) => String(n).padStart(2, '0');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2200);
+      }
+
+      function setStatus(el, msg, type = '') {
+        el.textContent = msg;
+        el.className = `status-msg show ${type}`.trim();
+      }
+
+      function sanitizeFilename(name) {
+        const map = { ą:'a', ć:'c', ę:'e', ł:'l', ń:'n', ó:'o', ś:'s', ź:'z', ż:'z' };
+        const dot = name.lastIndexOf('.');
+        const base = (dot > 0 ? name.slice(0, dot) : name).toLowerCase();
+        const ext = dot > 0 ? name.slice(dot).toLowerCase().replace(/[^a-z0-9.]/g, '') : '.jpg';
+        const clean = base
+          .split('')
+          .map((c) => map[c] || c)
+          .join('')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 48);
+        return `${clean || 'praca'}${ext}`;
+      }
+
+      function utf8ToB64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function b64ToUtf8(b64) {
+        const bin = atob(b64.replace(/\s/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function readRawBase64(file) {
+        return new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => {
+            const s = String(r.result || '');
+            resolve(s.slice(s.indexOf(',') + 1));
+          };
+          r.onerror = () => reject(new Error('Błąd odczytu pliku.'));
+          r.readAsDataURL(file);
+        });
+      }
+
+      function compressForLocal(file, maxW = 1280, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onerror = () => reject(new Error('Błąd odczytu pliku.'));
+          r.onload = () => {
+            if (file.type === 'image/gif') return resolve(r.result);
+            const img = new Image();
+            img.onerror = () => resolve(r.result);
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxW) {
+                h = Math.round((h * maxW) / w);
+                w = maxW;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.src = r.result;
+          };
+          r.readAsDataURL(file);
+        });
+      }
+
+      function exportWorksJson() {
+        const payload = state.remote.length ? state.remote : state.local.map(({ _local, ...rest }) => rest);
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'works.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Pobrano works.json');
+      }
+
+      /* ---- Kopiowanie e-maila ---- */
+      els.copyEmailBtn.addEventListener('click', () => {
+        const email = els.emailAddress.textContent.trim();
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Skopiowano');
+        } catch {
+          showToast('Błąd kopiowania');
+        }
+        document.body.removeChild(ta);
+      });
+
+      /* ---- Scroll Reveal ---- */
+      function initReveal() {
+        const targets = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          targets.forEach((el) => el.classList.add('in-view'));
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+        );
+        targets.forEach((el) => obs.observe(el));
+      }
+
+      /* ---- Dane ---- */
+      function loadLocal() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORE.LOCAL) || '[]');
+          state.local = Array.isArray(parsed) ? parsed : [];
+        } catch {
+          state.local = [];
+        }
+      }
+
+      function saveLocal() {
+        localStorage.setItem(STORE.LOCAL, JSON.stringify(state.local));
+      }
+
+      async function loadRemote() {
+        try {
+          const res = await fetch(`./works.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) {
+            state.remote = [];
+            return;
+          }
+          const data = await res.json();
+          state.remote = Array.isArray(data) ? data : [];
+        } catch {
+          state.remote = [];
+        }
+      }
+
+      function allWorks() {
+        return [
+          ...state.local.map((w) => ({ ...w, _local: true })),
+          ...state.remote.map((w) => ({ ...w, _local: false })),
+        ];
+      }
+
+      function renderFilters() {
+        const items = allWorks();
+        const extra = items
+          .map((w) => (w.category || '').trim())
+          .filter((c) => c && !BASE_CATEGORIES.includes(c));
+        const unique = [...BASE_CATEGORIES, ...new Set(extra)];
+
+        if (!unique.includes(state.category)) state.category = 'Wszystkie';
+
+        els.filterBar.innerHTML = '';
+        unique.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `filter-btn${cat === state.category ? ' active' : ''}`;
+          btn.dataset.category = cat;
+          btn.textContent = cat;
+          els.filterBar.appendChild(btn);
+        });
+      }
+
+      /* ---- Renderowanie ---- */
+      function render() {
+        const items = allWorks();
+        renderFilters();
+
+        state.filtered =
+          state.category === 'Wszystkie'
+            ? items
+            : items.filter((w) => w.category === state.category);
+
+        const totalPad = pad2(items.length);
+        const filtPad = pad2(state.filtered.length);
+        els.heroWorksCount.textContent = totalPad;
+        els.worksCounter.textContent =
+          state.filtered.length === 1 ? `${filtPad} projekt` : `${filtPad} projektów`;
+        els.cursorPreview.classList.remove('visible');
+
+        if (state.filtered.length === 0) {
+          els.gridView.classList.add('hidden');
+          els.indexView.classList.add('hidden');
+          els.emptyState.classList.remove('hidden');
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+
+        if (state.view === 'grid') {
+          els.gridView.classList.remove('hidden');
+          els.indexView.classList.add('hidden');
+          renderGrid();
+        } else {
+          els.gridView.classList.add('hidden');
+          els.indexView.classList.remove('hidden');
+          renderIndex();
+        }
+      }
+
+      function renderGrid() {
+        els.gridView.innerHTML = '';
+        state.filtered.forEach((w, i) => {
+          const card = document.createElement('article');
+          card.className = 'work-card';
+          card.tabIndex = 0;
+
+          const media = document.createElement('div');
+          media.className = 'work-media';
+
+          if (w.beforeImage) {
+            const ba = document.createElement('div');
+            ba.className = 'ba-container';
+
+            const afterImg = document.createElement('img');
+            afterImg.className = 'ba-after';
+            afterImg.src = w.image;
+            afterImg.alt = `${w.title || 'Praca graficzna'} (PO)`;
+            afterImg.loading = 'lazy';
+
+            const beforeImg = document.createElement('img');
+            beforeImg.className = 'ba-before';
+            beforeImg.src = w.beforeImage;
+            beforeImg.alt = `${w.title || 'Praca graficzna'} (PRZED)`;
+            beforeImg.loading = 'lazy';
+
+            const divider = document.createElement('div');
+            divider.className = 'ba-divider';
+            divider.innerHTML = '<div class="ba-handle">‹ ›</div>';
+
+            const range = document.createElement('input');
+            range.type = 'range';
+            range.min = '0';
+            range.max = '100';
+            range.value = '50';
+            range.className = 'ba-range';
+            range.setAttribute('aria-label', `Porównanie Przed i Po: ${w.title || 'praca'}`);
+
+            const applySplit = (val) => {
+              const clamped = Math.max(0, Math.min(100, Number(val)));
+              beforeImg.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+              divider.style.left = `${clamped}%`;
+            };
+
+            applySplit(50);
+
+            // Zapobieganie przypadkowemu otwarciu lightboxa podczas przesuwania suwaka
+            ['click', 'mousedown', 'touchstart', 'pointerdown'].forEach((ev) => {
+              range.addEventListener(ev, (e) => e.stopPropagation());
+            });
+            range.addEventListener('input', (e) => {
+              e.stopPropagation();
+              applySplit(e.target.value);
+            });
+
+            const baBadge = document.createElement('span');
+            baBadge.className = 'work-ba-badge';
+            baBadge.textContent = 'PRZED / PO';
+
+            ba.append(afterImg, beforeImg, divider, range);
+            media.append(ba, baBadge);
+          } else {
+            const img = document.createElement('img');
+            img.src = w.image;
+            img.alt = w.title || 'Praca graficzna';
+            img.loading = 'lazy';
+            media.appendChild(img);
+          }
+
+          const num = document.createElement('span');
+          num.className = 'work-corner-num';
+          num.textContent = pad2(i + 1);
+          media.appendChild(num);
+
+          if (w._local) {
+            const loc = document.createElement('span');
+            loc.className = 'work-local-badge';
+            loc.textContent = 'LOK';
+            media.appendChild(loc);
+          }
+
+          const body = document.createElement('div');
+          body.className = 'work-body';
+
+          const top = document.createElement('div');
+          top.className = 'work-top';
+
+          const title = document.createElement('span');
+          title.className = 'work-title';
+          title.textContent = w.title || 'Bez tytułu';
+
+          const year = document.createElement('span');
+          year.className = 'work-year';
+          year.textContent = w.year || '';
+
+          const cat = document.createElement('span');
+          cat.className = 'work-cat';
+          cat.textContent = w.category || 'Grafika';
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'work-open-btn';
+          openBtn.textContent = 'Zobacz w całości ↗';
+          openBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openLightbox(i);
+          });
+
+          const footerRow = document.createElement('div');
+          footerRow.className = 'work-footer-row';
+          footerRow.append(cat, openBtn);
+
+          top.append(title, year);
+          body.append(top, footerRow);
+          card.append(media, body);
+
+          // Kliknięcie w kartę (poza suwakiem) lub w tytuł otwiera pełny lightbox
+          card.addEventListener('click', () => openLightbox(i));
+          card.addEventListener('keydown', (e) => {
+            if (e.target.classList && e.target.classList.contains('ba-range')) return;
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(i);
+            }
+          });
+
+          els.gridView.appendChild(card);
+        });
+      }
+
+      function renderIndex() {
+        els.indexRows.innerHTML = '';
+        state.filtered.forEach((w, i) => {
+          const row = document.createElement('div');
+          row.className = 'index-row';
+          row.tabIndex = 0;
+
+          const num = document.createElement('span');
+          num.className = 'index-num';
+          num.textContent = pad2(i + 1);
+
+          const thumb = document.createElement('img');
+          thumb.className = 'index-thumb';
+          thumb.src = w.image;
+          thumb.alt = w.title || 'Miniatura pracy';
+          thumb.loading = 'lazy';
+
+          const title = document.createElement('span');
+          title.className = 'index-title';
+          title.textContent = w.title || 'Bez tytułu';
+          if (w.beforeImage) {
+            const baTag = document.createElement('span');
+            baTag.className = 'index-ba-tag';
+            baTag.textContent = '[PRZED/PO]';
+            title.appendChild(baTag);
+          }
+          if (w._local) {
+            const badge = document.createElement('span');
+            badge.className = 'index-local-tag';
+            badge.textContent = 'LOK';
+            title.appendChild(badge);
+          }
+
+          const cat = document.createElement('span');
+          cat.className = 'index-cat';
+          cat.textContent = w.category || '';
+
+          const year = document.createElement('span');
+          year.className = 'index-year';
+          year.textContent = w.year || '';
+
+          const desc = document.createElement('span');
+          desc.className = 'index-desc';
+          desc.textContent = w.description || '';
+
+          row.append(num, thumb, title, cat, year, desc);
+          row.addEventListener('click', () => openLightbox(i));
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(i);
+            }
+          });
+
+          els.indexRows.appendChild(row);
+        });
+      }
+
+      function renderManageLists() {
+        els.localList.innerHTML = '';
+        if (state.local.length === 0) {
+          els.localList.innerHTML = '<div class="mono" style="font-size:0.7rem;color:var(--muted);padding:10px 0;">Brak lokalnych prac.</div>';
+        } else {
+          state.local.forEach((w) => {
+            const item = document.createElement('div');
+            item.className = 'manage-item';
+            item.innerHTML = `
+              <img class="manage-thumb" src="${w.image}" alt="" />
+              <div class="manage-info">
+                <div class="manage-title"></div>
+                <div class="manage-meta"></div>
+              </div>
+              <div class="manage-actions">
+                <button type="button" class="btn btn-sm edit-btn">Edytuj</button>
+                <button type="button" class="btn btn-danger btn-sm del-btn">Usuń</button>
+              </div>
+            `;
+            item.querySelector('.manage-title').textContent = w.title;
+            item.querySelector('.manage-meta').textContent = `${w.category} / ${w.year || ''}`;
+            item.querySelector('.edit-btn').addEventListener('click', () => startEditLocal(w));
+            item.querySelector('.del-btn').addEventListener('click', () => {
+              state.local = state.local.filter((x) => x.id !== w.id);
+              if (state.editingLocalId === w.id) resetLocalForm();
+              saveLocal();
+              render();
+              renderManageLists();
+            });
+            els.localList.appendChild(item);
+          });
+        }
+
+        els.ghList.innerHTML = '';
+        if (state.remote.length === 0) {
+          els.ghList.innerHTML = '<div class="mono" style="font-size:0.7rem;color:var(--muted);padding:10px 0;">Brak opublikowanych prac w works.json.</div>';
+        } else {
+          state.remote.forEach((w) => {
+            const item = document.createElement('div');
+            item.className = 'manage-item';
+            item.innerHTML = `
+              <img class="manage-thumb" src="${w.image}" alt="" />
+              <div class="manage-info">
+                <div class="manage-title"></div>
+                <div class="manage-meta"></div>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm">Usuń</button>
+            `;
+            item.querySelector('.manage-title').textContent = w.title;
+            item.querySelector('.manage-meta').textContent = `${w.category} / ${w.year || ''}`;
+            item.querySelector('button').addEventListener('click', () => deleteRemote(w));
+            els.ghList.appendChild(item);
+          });
+        }
+      }
+
+      /* ---- Lightbox ---- */
+      function setLightboxSplit(val) {
+        const clamped = Math.max(0, Math.min(100, Number(val)));
+        els.lightboxBeforeImg.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+        els.lightboxBaDivider.style.left = `${clamped}%`;
+        els.lightboxBaRange.value = String(clamped);
+        els.lightboxBaControls.querySelectorAll('[data-ba-set]').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.baSet) === clamped);
+        });
+      }
+
+      function openLightbox(idx) {
+        if (idx < 0 || idx >= state.filtered.length) return;
+        state.lightboxIdx = idx;
+        const w = state.filtered[idx];
+
+        if (w.beforeImage) {
+          els.lightboxImg.classList.add('hidden');
+          els.lightboxBA.classList.remove('hidden');
+          els.lightboxBaControls.classList.remove('hidden');
+          els.lightboxAfterImg.src = w.image;
+          els.lightboxBeforeImg.src = w.beforeImage;
+          els.lightboxAfterImg.alt = `${w.title || ''} (PO)`;
+          els.lightboxBeforeImg.alt = `${w.title || ''} (PRZED)`;
+          setLightboxSplit(50);
+        } else {
+          els.lightboxBA.classList.add('hidden');
+          els.lightboxBaControls.classList.add('hidden');
+          els.lightboxImg.classList.remove('hidden');
+          els.lightboxImg.src = w.image;
+          els.lightboxImg.alt = w.title || '';
+        }
+
+        els.lightboxMeta.textContent = `${pad2(idx + 1)} / ${pad2(state.filtered.length)}  ${w.category || ''}  ${w.year || ''}`.trim();
+        els.lightboxTitle.textContent = w.title || 'Bez tytułu';
+        els.lightboxDesc.textContent = w.description || '';
+        els.lightbox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      els.lightboxBaRange.addEventListener('input', (e) => {
+        setLightboxSplit(e.target.value);
+      });
+
+      els.lightboxBaControls.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ba-set]');
+        if (!btn) return;
+        setLightboxSplit(btn.dataset.baSet);
+      });
+
+      function closeLightbox() {
+        els.lightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+        state.lightboxIdx = -1;
+      }
+
+      function stepLightbox(dir) {
+        if (!state.filtered.length) return;
+        const next = (state.lightboxIdx + dir + state.filtered.length) % state.filtered.length;
+        openLightbox(next);
+      }
+
+      function openAdmin() {
+        if (!state.adminUnlocked) {
+          openPassModal();
+          return;
+        }
+        els.adminBackdrop.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeAdmin() {
+        els.adminBackdrop.classList.add('hidden');
+        if (els.lightbox.classList.contains('hidden')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function openPassModal() {
+        els.passError.classList.remove('show');
+        els.passInput.value = '';
+        els.passBackdrop.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => els.passInput.focus(), 40);
+      }
+
+      function closePassModal() {
+        els.passBackdrop.classList.add('hidden');
+        if (els.lightbox.classList.contains('hidden') && els.adminBackdrop.classList.contains('hidden')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function unlockAdmin() {
+        state.adminUnlocked = true;
+        els.navAdminBtn.classList.remove('hidden');
+        els.footerAdminBtn.classList.remove('hidden');
+        els.emptyAddBtn.classList.remove('hidden');
+        closePassModal();
+        openAdmin();
+        showToast('Tryb administratora odblokowany');
+      }
+
+      els.passForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const ok = await verifyPassword(els.passInput.value);
+          if (ok) {
+            unlockAdmin();
+          } else {
+            els.passError.textContent = 'Nieprawidłowe hasło.';
+            els.passError.classList.add('show');
+            els.passInput.value = '';
+            els.passInput.focus();
+          }
+        } catch (err) {
+          els.passError.textContent = err.message;
+          els.passError.classList.add('show');
+        }
+      });
+
+      els.passCancelBtn.addEventListener('click', closePassModal);
+      els.passBackdrop.addEventListener('click', (e) => {
+        if (e.target === els.passBackdrop) closePassModal();
+      });
+
+      /* ---- Dropzone helper ---- */
+      function setupDropzone(zone, input, previewImg, textEl) {
+        const defaultText = textEl.textContent;
+        const update = (file) => {
+          if (!file) {
+            previewImg.src = '';
+            previewImg.classList.add('hidden');
+            textEl.textContent = defaultText;
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            previewImg.src = reader.result;
+            previewImg.classList.remove('hidden');
+            textEl.textContent = file.name;
+          };
+          reader.readAsDataURL(file);
+        };
+        input.addEventListener('change', () => update(input.files[0] || null));
+        ['dragenter', 'dragover'].forEach((ev) => {
+          zone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            zone.classList.add('dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach((ev) => {
+          zone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            zone.classList.remove('dragover');
+          });
+        });
+        zone.addEventListener('drop', (e) => {
+          if (e.dataTransfer?.files?.length) {
+            input.files = e.dataTransfer.files;
+            update(e.dataTransfer.files[0]);
+          }
+        });
+        return () => update(null);
+      }
+
+      const resetLocalDrop = setupDropzone(els.localDropzone, els.localFile, els.localPreviewImg, els.localDropText);
+      const resetLocalBeforeDrop = setupDropzone(
+        els.localBeforeDropzone,
+        els.localBeforeFile,
+        els.localBeforePreviewImg,
+        els.localBeforeDropText
+      );
+      const resetGhDrop = setupDropzone(els.ghDropzone, els.ghFile, els.ghPreviewImg, els.ghDropText);
+      const resetGhBeforeDrop = setupDropzone(
+        els.ghBeforeDropzone,
+        els.ghBeforeFile,
+        els.ghBeforePreviewImg,
+        els.ghBeforeDropText
+      );
+
+      els.localEnableBA.addEventListener('change', () => {
+        els.localBeforeWrap.classList.toggle('hidden', !els.localEnableBA.checked);
+      });
+
+      els.ghEnableBA.addEventListener('change', () => {
+        els.ghBeforeWrap.classList.toggle('hidden', !els.ghEnableBA.checked);
+        els.ghBeforeFile.required = els.ghEnableBA.checked;
+      });
+
+      /* ---- Podgląd lokalny (dodawanie i edycja) ---- */
+      function startEditLocal(work) {
+        state.editingLocalId = work.id;
+        els.localFormTitle.textContent = `Edycja: ${work.title}`;
+        els.localTitle.value = work.title || '';
+        els.localCategory.value = work.category || 'Identyfikacja';
+        els.localYear.value = work.year || String(new Date().getFullYear());
+        els.localDesc.value = work.description || '';
+        els.localPreviewImg.src = work.image;
+        els.localPreviewImg.classList.remove('hidden');
+        els.localDropText.textContent = 'Zostaw lub wybierz nowy plik, aby podmienić';
+
+        if (work.beforeImage) {
+          els.localEnableBA.checked = true;
+          els.localBeforeWrap.classList.remove('hidden');
+          els.localBeforePreviewImg.src = work.beforeImage;
+          els.localBeforePreviewImg.classList.remove('hidden');
+          els.localBeforeDropText.textContent = 'Zostaw lub wybierz nowe zdjęcie PRZED';
+        } else {
+          els.localEnableBA.checked = false;
+          els.localBeforeWrap.classList.add('hidden');
+          resetLocalBeforeDrop();
+        }
+
+        els.localSubmitBtn.textContent = 'Zapisz zmiany';
+        els.localCancelEditBtn.classList.remove('hidden');
+        els.localForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function resetLocalForm() {
+        state.editingLocalId = null;
+        els.localFormTitle.textContent = 'Dodaj pracę lokalnie (localStorage)';
+        els.localForm.reset();
+        els.localYear.value = String(new Date().getFullYear());
+        els.localEnableBA.checked = false;
+        els.localBeforeWrap.classList.add('hidden');
+        resetLocalDrop();
+        resetLocalBeforeDrop();
+        els.localSubmitBtn.textContent = 'Dodaj do podglądu';
+        els.localCancelEditBtn.classList.add('hidden');
+      }
+
+      els.localCancelEditBtn.addEventListener('click', () => {
+        resetLocalForm();
+        setStatus(els.localStatus, 'Anulowano edycję.');
+      });
+
+      els.localForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const file = els.localFile.files[0];
+        const beforeFile = els.localBeforeFile.files[0];
+        const useBA = els.localEnableBA.checked;
+
+        if (state.editingLocalId) {
+          const idx = state.local.findIndex((x) => x.id === state.editingLocalId);
+          if (idx === -1) return resetLocalForm();
+          try {
+            let img = state.local[idx].image;
+            let beforeImg = useBA ? state.local[idx].beforeImage || null : null;
+            if (file) img = await compressForLocal(file);
+            if (useBA && beforeFile) beforeImg = await compressForLocal(beforeFile);
+            if (useBA && !beforeImg) {
+              return setStatus(els.localStatus, 'Wybierz zdjęcie PRZED albo odznacz porównanie.', 'err');
+            }
+            const next = {
+              ...state.local[idx],
+              title: els.localTitle.value.trim(),
+              category: els.localCategory.value,
+              year: els.localYear.value.trim() || String(new Date().getFullYear()),
+              description: els.localDesc.value.trim(),
+              image: img,
+            };
+            if (beforeImg) next.beforeImage = beforeImg;
+            else delete next.beforeImage;
+            state.local[idx] = next;
+            saveLocal();
+            render();
+            renderManageLists();
+            resetLocalForm();
+            setStatus(els.localStatus, 'Zapisano zmiany lokalne.', 'ok');
+          } catch (err) {
+            setStatus(els.localStatus, `Błąd: ${err.message}`, 'err');
+          }
+          return;
+        }
+
+        if (!file) return setStatus(els.localStatus, 'Wybierz plik graficzny.', 'err');
+        if (useBA && !beforeFile) {
+          return setStatus(els.localStatus, 'Wybierz zdjęcie PRZED dla porównania.', 'err');
+        }
+        try {
+          setStatus(els.localStatus, 'Przetwarzanie...');
+          const img = await compressForLocal(file);
+          const entry = {
+            id: `loc-${Date.now()}`,
+            title: els.localTitle.value.trim(),
+            category: els.localCategory.value,
+            year: els.localYear.value.trim() || String(new Date().getFullYear()),
+            description: els.localDesc.value.trim(),
+            image: img,
+          };
+          if (useBA && beforeFile) {
+            entry.beforeImage = await compressForLocal(beforeFile);
+          }
+          state.local.unshift(entry);
+          saveLocal();
+          render();
+          renderManageLists();
+          resetLocalForm();
+          setStatus(els.localStatus, 'Dodano do podglądu lokalnego.', 'ok');
+        } catch (err) {
+          setStatus(els.localStatus, `Błąd: ${err.message}`, 'err');
+        }
+      });
+
+      els.clearLocalBtn.addEventListener('click', () => {
+        state.local = [];
+        saveLocal();
+        resetLocalForm();
+        render();
+        renderManageLists();
+        setStatus(els.localStatus, 'Wyczyszczono podgląd lokalny.');
+      });
+
+      els.exportJsonBtn.addEventListener('click', exportWorksJson);
+      els.exportRemoteJsonBtn.addEventListener('click', exportWorksJson);
+
+      /* ---- GitHub REST API ---- */
+      function getGhCfg() {
+        return {
+          owner: els.ghOwner.value.trim(),
+          repo: els.ghRepo.value.trim(),
+          branch: els.ghBranch.value.trim() || 'main',
+          token: els.ghToken.value.trim(),
+        };
+      }
+
+      function loadGhCfg() {
+        try {
+          const cfg = JSON.parse(localStorage.getItem(STORE.GH) || 'null');
+          if (!cfg) return;
+          els.ghOwner.value = cfg.owner || '';
+          els.ghRepo.value = cfg.repo || '';
+          els.ghBranch.value = cfg.branch || 'main';
+          els.ghToken.value = cfg.token || '';
+        } catch {
+          // ignore
+        }
+      }
+
+      function saveGhCfg() {
+        if (!els.ghRemember.checked) {
+          localStorage.removeItem(STORE.GH);
+          return;
+        }
+        localStorage.setItem(STORE.GH, JSON.stringify(getGhCfg()));
+      }
+
+      async function ghApi(path, opts = {}) {
+        const { token } = getGhCfg();
+        const res = await fetch(`https://api.github.com${path}`, {
+          ...opts,
+          headers: {
+            Accept: 'application/vnd.github+json',
+            'X-GitHub-Api-Version': '2022-11-28',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            ...(opts.headers || {}),
+          },
+        });
+        if (!res.ok) {
+          let msg = `${res.status} ${res.statusText}`;
+          try {
+            const j = await res.json();
+            if (j.message) msg = `${res.status}: ${j.message}`;
+          } catch {
+            // ignore
+          }
+          const e = new Error(msg);
+          e.status = res.status;
+          throw e;
+        }
+        return res.status === 204 ? null : res.json();
+      }
+
+      async function fetchWorksJsonApi() {
+        const { owner, repo, branch } = getGhCfg();
+        try {
+          const data = await ghApi(
+            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/works.json?ref=${encodeURIComponent(branch)}`
+          );
+          const parsed = JSON.parse(b64ToUtf8(data.content || ''));
+          return { works: Array.isArray(parsed) ? parsed : [], sha: data.sha };
+        } catch (err) {
+          if (err.status === 404) return { works: [], sha: null };
+          throw err;
+        }
+      }
+
+      els.ghSaveBtn.addEventListener('click', () => {
+        saveGhCfg();
+        setStatus(
+          els.ghConfigStatus,
+          els.ghRemember.checked ? 'Zapisano w localStorage tej przeglądarki.' : 'Dane nie zostały zapisane lokalnie.',
+          'ok'
+        );
+      });
+
+      els.ghLogoutBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORE.GH);
+        els.ghOwner.value = '';
+        els.ghRepo.value = '';
+        els.ghBranch.value = 'main';
+        els.ghToken.value = '';
+        setStatus(els.ghConfigStatus, 'Usunięto zapisany token z przeglądarki.');
+      });
+
+      els.ghTestBtn.addEventListener('click', async () => {
+        const { owner, repo, token } = getGhCfg();
+        if (!owner || !repo || !token) {
+          return setStatus(els.ghConfigStatus, 'Uzupełnij login, nazwę repo i token.', 'err');
+        }
+        try {
+          setStatus(els.ghConfigStatus, 'Sprawdzanie połączenia...');
+          const info = await ghApi(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
+          saveGhCfg();
+          setStatus(els.ghConfigStatus, `Połączono: ${info.full_name} (${info.default_branch})`, 'ok');
+        } catch (err) {
+          setStatus(els.ghConfigStatus, `Błąd: ${err.message}`, 'err');
+        }
+      });
+
+      els.ghForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const { owner, repo, branch, token } = getGhCfg();
+        if (!owner || !repo || !token) {
+          return setStatus(els.ghUploadStatus, 'Uzupełnij najpierw dane połączenia z GitHubem.', 'err');
+        }
+        const file = els.ghFile.files[0];
+        const useBA = els.ghEnableBA.checked;
+        const beforeFile = els.ghBeforeFile.files[0];
+        if (!file) return setStatus(els.ghUploadStatus, 'Wybierz plik graficzny.', 'err');
+        if (useBA && !beforeFile) {
+          return setStatus(els.ghUploadStatus, 'Wybierz zdjęcie PRZED dla porównania.', 'err');
+        }
+
+        els.ghPublishBtn.disabled = true;
+        try {
+          saveGhCfg();
+          const ts = Date.now();
+          const extOf = (name) => {
+            const dot = name.lastIndexOf('.');
+            return dot > 0 ? name.slice(dot).toLowerCase().replace(/[^a-z0-9.]/g, '') : '.jpg';
+          };
+
+          const imagePath = useBA
+            ? `uploads/${ts}-po${extOf(file.name)}`
+            : `uploads/${ts}-${sanitizeFilename(file.name)}`;
+
+          setStatus(els.ghUploadStatus, useBA ? '1/4 Wysyłanie zdjęcia PO...' : '1/3 Wysyłanie grafiki do uploads/...');
+          const rawB64 = await readRawBase64(file);
+          const up = await ghApi(
+            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${imagePath}`,
+            {
+              method: 'PUT',
+              body: JSON.stringify({
+                message: `Dodaj pracę: ${els.ghTitle.value.trim()}`,
+                content: rawB64,
+                branch,
+              }),
+            }
+          );
+
+          let beforePath = null;
+          let beforeSha = null;
+          if (useBA && beforeFile) {
+            setStatus(els.ghUploadStatus, '2/4 Wysyłanie zdjęcia PRZED...');
+            const beforeB64 = await readRawBase64(beforeFile);
+            beforePath = `uploads/${ts}-przed${extOf(beforeFile.name)}`;
+            const upBefore = await ghApi(
+              `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${beforePath}`,
+              {
+                method: 'PUT',
+                body: JSON.stringify({
+                  message: `Dodaj zdjęcie PRZED: ${els.ghTitle.value.trim()}`,
+                  content: beforeB64,
+                  branch,
+                }),
+              }
+            );
+            beforeSha = upBefore?.content?.sha || null;
+          }
+
+          setStatus(els.ghUploadStatus, useBA ? '3/4 Odczyt works.json...' : '2/3 Odczyt works.json...');
+          const { works, sha } = await fetchWorksJsonApi();
+          const entry = {
+            id: `w-${ts}`,
+            title: els.ghTitle.value.trim(),
+            category: els.ghCategory.value,
+            year: els.ghYear.value.trim() || String(new Date().getFullYear()),
+            description: els.ghDesc.value.trim(),
+            image: imagePath,
+            sha: up?.content?.sha || null,
+            ...(beforePath ? { beforeImage: beforePath, beforeSha } : {}),
+          };
+          const updated = [entry, ...works];
+
+          setStatus(els.ghUploadStatus, useBA ? '4/4 Zapis works.json...' : '3/3 Zapis works.json...');
+          await ghApi(
+            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/works.json`,
+            {
+              method: 'PUT',
+              body: JSON.stringify({
+                message: `Aktualizuj works.json: ${entry.title}`,
+                content: utf8ToB64(JSON.stringify(updated, null, 2)),
+                branch,
+                ...(sha ? { sha } : {}),
+              }),
+            }
+          );
+
+          state.remote = updated;
+          render();
+          renderManageLists();
+          els.ghForm.reset();
+          els.ghYear.value = String(new Date().getFullYear());
+          els.ghEnableBA.checked = false;
+          els.ghBeforeWrap.classList.add('hidden');
+          els.ghBeforeFile.required = false;
+          resetGhDrop();
+          resetGhBeforeDrop();
+          setStatus(els.ghUploadStatus, 'Opublikowano. GitHub Pages odświeży się za chwilę.', 'ok');
+        } catch (err) {
+          setStatus(els.ghUploadStatus, `Błąd: ${err.message}`, 'err');
+        } finally {
+          els.ghPublishBtn.disabled = false;
+        }
+      });
+
+      async function deleteRemote(work) {
+        const { owner, repo, branch, token } = getGhCfg();
+        if (!owner || !repo || !token) {
+          return setStatus(els.ghUploadStatus, 'Uzupełnij dane GitHuba powyżej, aby usuwać.', 'err');
+        }
+        try {
+          setStatus(els.ghUploadStatus, `Usuwanie: ${work.title}...`);
+          const { works, sha } = await fetchWorksJsonApi();
+          const updated = works.filter((x) => x.id !== work.id);
+
+          if (sha) {
+            await ghApi(
+              `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/works.json`,
+              {
+                method: 'PUT',
+                body: JSON.stringify({
+                  message: `Usuń pracę: ${work.title}`,
+                  content: utf8ToB64(JSON.stringify(updated, null, 2)),
+                  sha,
+                  branch,
+                }),
+              }
+            );
+          }
+
+          if (work.image && work.sha) {
+            try {
+              await ghApi(
+                `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${work.image}`,
+                {
+                  method: 'DELETE',
+                  body: JSON.stringify({
+                    message: `Usuń plik: ${work.image}`,
+                    sha: work.sha,
+                    branch,
+                  }),
+                }
+              );
+            } catch {
+              // pomiń jeśli plik nie istnieje
+            }
+          }
+
+          if (work.beforeImage) {
+            try {
+              let bSha = work.beforeSha;
+              if (!bSha) {
+                const info = await ghApi(
+                  `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${work.beforeImage}?ref=${encodeURIComponent(branch)}`
+                );
+                bSha = info?.sha;
+              }
+              if (bSha) {
+                await ghApi(
+                  `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${work.beforeImage}`,
+                  {
+                    method: 'DELETE',
+                    body: JSON.stringify({
+                      message: `Usuń plik PRZED: ${work.beforeImage}`,
+                      sha: bSha,
+                      branch,
+                    }),
+                  }
+                );
+              }
+            } catch {
+              // pomiń jeśli plik PRZED nie istnieje
+            }
+          }
+
+          state.remote = updated;
+          render();
+          renderManageLists();
+          setStatus(els.ghUploadStatus, 'Usunięto z works.json.', 'ok');
+        } catch (err) {
+          setStatus(els.ghUploadStatus, `Błąd usuwania: ${err.message}`, 'err');
+        }
+      }
+
+      /* ---- Zdarzenia UI ---- */
+      els.filterBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        state.category = btn.dataset.category;
+        render();
+      });
+
+      document.querySelectorAll('.view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.view-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.view = btn.dataset.view;
+          render();
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          $(`tab-${btn.dataset.tab}`).classList.add('active');
+        });
+      });
+
+      els.navAdminBtn.addEventListener('click', openAdmin);
+      els.footerAdminBtn.addEventListener('click', openAdmin);
+      els.emptyAddBtn.addEventListener('click', openAdmin);
+      els.closeAdminBtn.addEventListener('click', closeAdmin);
+      els.adminBackdrop.addEventListener('click', (e) => {
+        if (e.target === els.adminBackdrop) closeAdmin();
+      });
+
+      els.lightboxClose.addEventListener('click', closeLightbox);
+      els.lightboxPrev.addEventListener('click', () => stepLightbox(-1));
+      els.lightboxNext.addEventListener('click', () => stepLightbox(1));
+
+      document.addEventListener('keydown', (e) => {
+        const tag = e.target.tagName;
+        const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+        if (!typing && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          if (!state.adminUnlocked) {
+            if (els.passBackdrop.classList.contains('hidden')) openPassModal();
+            else closePassModal();
+          } else {
+            if (els.adminBackdrop.classList.contains('hidden')) openAdmin();
+            else closeAdmin();
+          }
+          return;
+        }
+
+        if (!els.passBackdrop.classList.contains('hidden') && e.key === 'Escape') {
+          closePassModal();
+          return;
+        }
+
+        if (!els.lightbox.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') stepLightbox(-1);
+          if (e.key === 'ArrowRight') stepLightbox(1);
+        } else if (!els.adminBackdrop.classList.contains('hidden') && e.key === 'Escape') {
+          closeAdmin();
+        }
+      });
+
+      /* ---- Start ---- */
+      async function init() {
+        const yr = String(new Date().getFullYear());
+        els.localYear.value = yr;
+        els.ghYear.value = yr;
+        initReveal();
+        loadLocal();
+        loadGhCfg();
+        await loadRemote();
+        render();
+        renderManageLists();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

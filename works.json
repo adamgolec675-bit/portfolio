@@ -1,5 +1,16 @@
 [
   {
+    "id": "w-1798042305767",
+    "title": "Lampka biurowa",
+    "category": "3D",
+    "year": "2025",
+    "description": "Model lampki biurowej wykonany z prostych brył w programie Blender.",
+    "image": "uploads/1798042305767-po.jpg",
+    "sha": "faa5f11e9eb7e8526ef08469640d47540658343e",
+    "beforeImage": "uploads/1798042305767-przed.jpg",
+    "beforeSha": "4e755318530387c83c82e2eac493c97bf20375a8"
+  },
+  {
     "id": "w-1798039253758",
     "title": "Pałac Mikołów-Mokre",
     "category": "3D",

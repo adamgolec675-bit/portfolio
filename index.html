@@ -231,7 +231,7 @@
   max-width: none;
   object-fit: contain;
   object-position: right bottom;
-  transform: scale(2);
+  transform: scale(1.8);
   transform-origin: bottom right;
   pointer-events: none;
   z-index: 1;
@@ -322,22 +322,26 @@
     }
 
     /* Kompaktowy panel metryk po prawej */
+        /* Kompaktowy panel metryk po prawej */
     .hero-metrics {
       justify-self: end;
       align-self: end;
       width: 100%;
       max-width: 245px;
-      border: 1px solid var(--line);
-      background: rgba(16, 16, 16, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      padding: 6px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(16, 16, 16, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
       display: grid;
       grid-template-columns: 1fr;
     }
 
     .metric-row {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -346,6 +350,7 @@
     .metric-row:last-child {
       border-bottom: none;
     }
+
 
     .metric-label {
       font-family: var(--font-mono);

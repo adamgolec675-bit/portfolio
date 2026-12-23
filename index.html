@@ -231,7 +231,7 @@
   max-width: none;
   object-fit: contain;
   object-position: right bottom;
-  transform: scale(1.8);
+  transform: scale(1.65);
   transform-origin: bottom right;
   pointer-events: none;
   z-index: 1;
@@ -251,30 +251,60 @@
       align-items: end;
     }
 
+       .hero-mobile-photo {
+      display: none;
+    }
+
     @media (max-width: 900px) {
       .hero {
         min-height: auto;
+        padding-top: 36px;
       }
       .hero::before {
         background: radial-gradient(
-          circle at 50% 35%,
-          rgba(255, 77, 0, 0.22) 0%,
-          rgba(14, 14, 14, 0) 65%
+          circle at 50% 34%,
+          rgba(255, 77, 0, 0.24) 0%,
+          rgba(14, 14, 14, 0) 62%
         );
       }
       .hero-bg-photo {
+        display: none;
+      }
+      .hero-mobile-photo {
+        display: block;
+        width: min(320px, 88vw);
         height: auto;
-        width: 420px;
-        max-width: none;
-        right: -40px;
-        opacity: 0.35;
+        margin: -8px auto 12px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
       }
       .hero-grid {
         grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .hero-actions {
+        flex-direction: column;
+      }
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
       }
       .hero-metrics {
         justify-self: stretch;
         max-width: none;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 12px 14px;
+        gap: 10px;
+      }
+      .metric-row {
+        padding: 0;
+        border-bottom: none;
+      }
+      .metric-value {
+        font-size: 0.78rem;
+      }
+      .metric-value.accent {
+        font-size: 1.35rem;
       }
     }
 
@@ -320,6 +350,7 @@
       flex-wrap: wrap;
       gap: 12px;
     }
+
 
     /* Kompaktowy panel metryk po prawej */
         /* Kompaktowy panel metryk po prawej */
@@ -1613,12 +1644,13 @@
     <!-- ======================================================================
          2. SEKCJA HERO
          ====================================================================== -->
-     <section class="hero">
+        <section class="hero">
       <img src="./adam.png?v=3" alt="" class="hero-bg-photo" aria-hidden="true" />
       <div class="container hero-grid">
         <div class="reveal">
           <span class="hero-label">PORTFOLIO GRAFICZNE / IDENTYFIKACJA / 3D / RETUSZ</span>
           <h1 class="hero-title">Adam Golec</h1>
+          <img src="./adam.png?v=3" alt="Adam Golec" class="hero-mobile-photo" />
           <p class="hero-claim">Projektuję grafiki, które przyciągają uwagę i zostają w pamięci.</p>
           <p class="hero-desc">
             Zajmuję się grafiką komputerową - od ilustracji, logotypów i retuszu zdjęć, po projekty cyfrowe, materiały do druku i wizualizacje 3D.
@@ -1628,6 +1660,7 @@
             <a href="#kontakt" class="btn">Napisz do mnie</a>
           </div>
         </div>
+
 
 
 

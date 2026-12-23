@@ -2567,28 +2567,71 @@
         });
       }
 
-      function openLightbox(idx) {
+            function openLightbox(idx) {
         if (idx < 0 || idx >= state.filtered.length) return;
         state.lightboxIdx = idx;
         const w = state.filtered[idx];
 
-        if (w.beforeImage) {
-          els.lightboxImg.classList.add('hidden');
-          els.lightboxBA.classList.remove('hidden');
-          els.lightboxBaControls.classList.remove('hidden');
-          els.lightboxAfterImg.src = w.image;
-          els.lightboxBeforeImg.src = w.beforeImage;
-          els.lightboxAfterImg.alt = `${w.title || ''} (PO)`;
-          els.lightboxBeforeImg.alt = `${w.title || ''} (PRZED)`;
-          setLightboxSplit(50);
-        } else {
-          els.lightboxBA.classList.add('hidden');
-          els.lightboxBaControls.classList.add('hidden');
-          els.lightboxImg.classList.remove('hidden');
-          els.lightboxImg.src = w.image;
-          els.lightboxImg.alt = w.title || '';
+        const videoEl = document.getElementById('lightboxVideo');
+        const stripEl = document.getElementById('lightboxAlbumStrip');
+        const items = Array.isArray(w.media) && w.media.length
+          ? w.media
+          : [{ type: /\.(mp4|webm|mov)$/i.test(w.image || '') ? 'video' : 'image', src: w.image }];
+
+        const showMedia = (item, itemIdx) => {
+          if (videoEl) {
+            videoEl.pause();
+            videoEl.classList.add('hidden');
+          }
+
+          if (itemIdx === 0 && w.beforeImage) {
+            els.lightboxImg.classList.add('hidden');
+            els.lightboxBA.classList.remove('hidden');
+            els.lightboxBaControls.classList.remove('hidden');
+            els.lightboxAfterImg.src = item.src;
+            els.lightboxBeforeImg.src = w.beforeImage;
+            els.lightboxAfterImg.alt = `${w.title || ''} (PO)`;
+            els.lightboxBeforeImg.alt = `${w.title || ''} (PRZED)`;
+            setLightboxSplit(50);
+          } else if (item.type === 'video' && videoEl) {
+            els.lightboxBA.classList.add('hidden');
+            els.lightboxBaControls.classList.add('hidden');
+            els.lightboxImg.classList.add('hidden');
+            videoEl.src = item.src;
+            videoEl.classList.remove('hidden');
+          } else {
+            els.lightboxBA.classList.add('hidden');
+            els.lightboxBaControls.classList.add('hidden');
+            els.lightboxImg.classList.remove('hidden');
+            els.lightboxImg.src = item.src;
+            els.lightboxImg.alt = w.title || '';
+          }
+
+          if (stripEl) {
+            stripEl.querySelectorAll('.lightbox-album-thumb').forEach((th, i) => {
+              th.classList.toggle('active', i === itemIdx);
+            });
+          }
+        };
+
+        if (stripEl) {
+          stripEl.innerHTML = '';
+          if (items.length > 1) {
+            stripEl.classList.remove('hidden');
+            items.forEach((item, i) => {
+              const el = document.createElement(item.type === 'video' ? 'video' : 'img');
+              el.className = `lightbox-album-thumb${i === 0 ? ' active' : ''}`;
+              el.src = item.src;
+              if (item.type === 'video') el.muted = true;
+              el.addEventListener('click', () => showMedia(item, i));
+              stripEl.appendChild(el);
+            });
+          } else {
+            stripEl.classList.add('hidden');
+          }
         }
 
+        showMedia(items[0], 0);
         els.lightboxMeta.textContent = `${pad2(idx + 1)} / ${pad2(state.filtered.length)}  ${w.category || ''}  ${w.year || ''}`.trim();
         els.lightboxTitle.textContent = w.title || 'Bez tytułu';
         els.lightboxDesc.textContent = w.description || '';
@@ -2607,6 +2650,8 @@
       });
 
       function closeLightbox() {
+        const videoEl = document.getElementById('lightboxVideo');
+if (videoEl) videoEl.pause();
         els.lightbox.classList.add('hidden');
         document.body.style.overflow = '';
         state.lightboxIdx = -1;
@@ -3065,111 +3110,123 @@
       });
 
       els.ghForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const { owner, repo, branch, token } = getGhCfg();
-        if (!owner || !repo || !token) {
-          return setStatus(els.ghUploadStatus, 'Uzupełnij najpierw dane połączenia z GitHubem.', 'err');
+  e.preventDefault();
+  const { owner, repo, branch, token } = getGhCfg();
+  if (!owner || !repo || !token) {
+    return setStatus(els.ghUploadStatus, 'Uzupełnij najpierw dane połączenia z GitHubem.', 'err');
+  }
+  const files = Array.from(els.ghFile.files || []);
+  const useBA = els.ghEnableBA.checked;
+  const beforeFile = els.ghBeforeFile.files[0];
+  if (!files.length) return setStatus(els.ghUploadStatus, 'Wybierz plik graficzny lub wideo.', 'err');
+  if (useBA && !beforeFile) {
+    return setStatus(els.ghUploadStatus, 'Wybierz zdjęcie PRZED dla porównania.', 'err');
+  }
+
+  els.ghPublishBtn.disabled = true;
+  try {
+    saveGhCfg();
+    const ts = Date.now();
+    const extOf = (name) => {
+      const dot = name.lastIndexOf('.');
+      return dot > 0 ? name.slice(dot).toLowerCase().replace(/[^a-z0-9.]/g, '') : '.jpg';
+    };
+
+    const uploadedMedia = [];
+    for (let i = 0; i < files.length; i += 1) {
+      const f = files[i];
+      const suffix = files.length > 1 ? `-${i + 1}` : '';
+      const path = useBA && i === 0
+        ? `uploads/${ts}-po${extOf(f.name)}`
+        : `uploads/${ts}${suffix}-${sanitizeFilename(f.name)}`;
+
+      setStatus(els.ghUploadStatus, `Wysyłanie pliku ${i + 1}/${files.length} do uploads/...`);
+      const rawB64 = await readRawBase64(f);
+      const up = await ghApi(
+        `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`,
+        {
+          method: 'PUT',
+          body: JSON.stringify({
+            message: `Dodaj plik (${i + 1}/${files.length}): ${els.ghTitle.value.trim()}`,
+            content: rawB64,
+            branch,
+          }),
         }
-        const file = els.ghFile.files[0];
-        const useBA = els.ghEnableBA.checked;
-        const beforeFile = els.ghBeforeFile.files[0];
-        if (!file) return setStatus(els.ghUploadStatus, 'Wybierz plik graficzny.', 'err');
-        if (useBA && !beforeFile) {
-          return setStatus(els.ghUploadStatus, 'Wybierz zdjęcie PRZED dla porównania.', 'err');
-        }
-
-        els.ghPublishBtn.disabled = true;
-        try {
-          saveGhCfg();
-          const ts = Date.now();
-          const extOf = (name) => {
-            const dot = name.lastIndexOf('.');
-            return dot > 0 ? name.slice(dot).toLowerCase().replace(/[^a-z0-9.]/g, '') : '.jpg';
-          };
-
-          const imagePath = useBA
-            ? `uploads/${ts}-po${extOf(file.name)}`
-            : `uploads/${ts}-${sanitizeFilename(file.name)}`;
-
-          setStatus(els.ghUploadStatus, useBA ? '1/4 Wysyłanie zdjęcia PO...' : '1/3 Wysyłanie grafiki do uploads/...');
-          const rawB64 = await readRawBase64(file);
-          const up = await ghApi(
-            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${imagePath}`,
-            {
-              method: 'PUT',
-              body: JSON.stringify({
-                message: `Dodaj pracę: ${els.ghTitle.value.trim()}`,
-                content: rawB64,
-                branch,
-              }),
-            }
-          );
-
-          let beforePath = null;
-          let beforeSha = null;
-          if (useBA && beforeFile) {
-            setStatus(els.ghUploadStatus, '2/4 Wysyłanie zdjęcia PRZED...');
-            const beforeB64 = await readRawBase64(beforeFile);
-            beforePath = `uploads/${ts}-przed${extOf(beforeFile.name)}`;
-            const upBefore = await ghApi(
-              `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${beforePath}`,
-              {
-                method: 'PUT',
-                body: JSON.stringify({
-                  message: `Dodaj zdjęcie PRZED: ${els.ghTitle.value.trim()}`,
-                  content: beforeB64,
-                  branch,
-                }),
-              }
-            );
-            beforeSha = upBefore?.content?.sha || null;
-          }
-
-          setStatus(els.ghUploadStatus, useBA ? '3/4 Odczyt works.json...' : '2/3 Odczyt works.json...');
-          const { works, sha } = await fetchWorksJsonApi();
-          const entry = {
-            id: `w-${ts}`,
-            title: els.ghTitle.value.trim(),
-            category: els.ghCategory.value,
-            year: els.ghYear.value.trim() || String(new Date().getFullYear()),
-            description: els.ghDesc.value.trim(),
-            image: imagePath,
-            sha: up?.content?.sha || null,
-            ...(beforePath ? { beforeImage: beforePath, beforeSha } : {}),
-          };
-          const updated = [entry, ...works];
-
-          setStatus(els.ghUploadStatus, useBA ? '4/4 Zapis works.json...' : '3/3 Zapis works.json...');
-          await ghApi(
-            `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/works.json`,
-            {
-              method: 'PUT',
-              body: JSON.stringify({
-                message: `Aktualizuj works.json: ${entry.title}`,
-                content: utf8ToB64(JSON.stringify(updated, null, 2)),
-                branch,
-                ...(sha ? { sha } : {}),
-              }),
-            }
-          );
-
-          state.remote = updated;
-          render();
-          renderManageLists();
-          els.ghForm.reset();
-          els.ghYear.value = String(new Date().getFullYear());
-          els.ghEnableBA.checked = false;
-          els.ghBeforeWrap.classList.add('hidden');
-          els.ghBeforeFile.required = false;
-          resetGhDrop();
-          resetGhBeforeDrop();
-          setStatus(els.ghUploadStatus, 'Opublikowano. GitHub Pages odświeży się za chwilę.', 'ok');
-        } catch (err) {
-          setStatus(els.ghUploadStatus, `Błąd: ${err.message}`, 'err');
-        } finally {
-          els.ghPublishBtn.disabled = false;
-        }
+      );
+      uploadedMedia.push({
+        type: f.type.startsWith('video/') ? 'video' : 'image',
+        src: path,
+        sha: up?.content?.sha || null,
       });
+    }
+
+    let beforePath = null;
+    let beforeSha = null;
+    if (useBA && beforeFile) {
+      setStatus(els.ghUploadStatus, 'Wysyłanie zdjęcia PRZED...');
+      const beforeB64 = await readRawBase64(beforeFile);
+      beforePath = `uploads/${ts}-przed${extOf(beforeFile.name)}`;
+      const upBefore = await ghApi(
+        `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${beforePath}`,
+        {
+          method: 'PUT',
+          body: JSON.stringify({
+            message: `Dodaj zdjęcie PRZED: ${els.ghTitle.value.trim()}`,
+            content: beforeB64,
+            branch,
+          }),
+        }
+      );
+      beforeSha = upBefore?.content?.sha || null;
+    }
+
+    setStatus(els.ghUploadStatus, 'Odczyt works.json...');
+    const { works, sha } = await fetchWorksJsonApi();
+    const entry = {
+      id: `w-${ts}`,
+      title: els.ghTitle.value.trim(),
+      category: els.ghCategory.value,
+      year: els.ghYear.value.trim() || String(new Date().getFullYear()),
+      description: els.ghDesc.value.trim(),
+      image: uploadedMedia[0].src,
+      sha: uploadedMedia[0].sha,
+      ...(uploadedMedia.length > 1 ? { media: uploadedMedia } : {}),
+      ...(beforePath ? { beforeImage: beforePath, beforeSha } : {}),
+    };
+    const updated = [entry, ...works];
+
+    setStatus(els.ghUploadStatus, 'Zapis works.json...');
+    await ghApi(
+      `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/works.json`,
+      {
+        method: 'PUT',
+        body: JSON.stringify({
+          message: `Aktualizuj works.json: ${entry.title}`,
+          content: utf8ToB64(JSON.stringify(updated, null, 2)),
+          branch,
+          ...(sha ? { sha } : {}),
+        }),
+      }
+    );
+
+    state.remote = updated;
+    render();
+    renderManageLists();
+    els.ghForm.reset();
+    els.ghYear.value = String(new Date().getFullYear());
+    els.ghEnableBA.checked = false;
+    els.ghBeforeWrap.classList.add('hidden');
+    els.ghBeforeFile.required = false;
+    resetGhDrop();
+    resetGhBeforeDrop();
+    setStatus(els.ghUploadStatus, `Opublikowano (${files.length} plików). GitHub Pages odświeży się za chwilę.`, 'ok');
+  } catch (err) {
+    setStatus(els.ghUploadStatus, `Błąd: ${err.message}`, 'err');
+  } finally {
+    els.ghPublishBtn.disabled = false;
+  }
+});
+
 
       async function deleteRemote(work) {
         const { owner, repo, branch, token } = getGhCfg();

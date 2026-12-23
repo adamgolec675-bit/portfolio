@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
   <style>
     :root {
       --bg: #0e0e0e;
@@ -1362,6 +1363,52 @@
       gap: 8px;
       margin-top: 4px;
     }
+
+    /* Odtwarzacz wideo i pasek miniatur albumu */
+.work-media video,
+.lightbox-stage > video {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #080808;
+}
+
+.lightbox-stage > video {
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--line);
+}
+
+.lightbox-album-strip {
+  display: flex;
+  gap: 8px;
+  padding: 10px var(--pad-x);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  overflow-x: auto;
+  align-items: center;
+}
+
+.lightbox-album-thumb {
+  width: 68px;
+  height: 46px;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+  opacity: 0.55;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.lightbox-album-thumb.active,
+.lightbox-album-thumb:hover {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
   </style>
 </head>
 <body id="top">
@@ -1617,6 +1664,7 @@
     <div class="lightbox-stage">
       <button type="button" class="lightbox-close" id="lightboxClose">Zamknij [ESC]</button>
       <img id="lightboxImg" src="" alt="" />
+      <video id="lightboxVideo" class="hidden" controls playsinline></video>
       <div id="lightboxBA" class="ba-container ba-lightbox hidden">
         <img id="lightboxAfterImg" class="ba-after" src="" alt="Po obróbce" />
         <img id="lightboxBeforeImg" class="ba-before" src="" alt="Przed obróbką" />
@@ -1628,6 +1676,7 @@
         <input type="range" min="0" max="100" value="50" class="ba-range" id="lightboxBaRange" aria-label="Suwak porównania Przed i Po" />
       </div>
     </div>
+    <div id="lightboxAlbumStrip" class="lightbox-album-strip hidden"></div>
     <div class="lightbox-bar">
       <div>
         <div class="lightbox-meta" id="lightboxMeta"></div>

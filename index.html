@@ -1460,6 +1460,50 @@
   background: var(--accent);
   color: #0e0e0e;
 }
+/* Styl zdjęcia profilowego w sekcji Hero */
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 28px);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.hero-photo-wrap {
+  width: clamp(80px, 11vw, 130px);
+  height: clamp(80px, 11vw, 130px);
+  border-radius: 50%;
+  background: rgba(255, 77, 0, 0.08);
+  border: 1px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 24px rgba(255, 77, 0, 0.15);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.hero-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1.08);
+  transition: transform 0.3s ease;
+}
+
+.hero-photo-wrap:hover img {
+  transform: scale(1.15) rotate(2deg);
+}
+
+@media (max-width: 500px) {
+  .hero-title-row {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
 
   </style>
 </head>
@@ -1490,6 +1534,12 @@
       <div class="container hero-grid">
         <div class="reveal">
           <span class="hero-label">PORTFOLIO GRAFICZNE / IDENTYFIKACJA / 3D / RETUSZ</span>
+                    <div class="hero-title-row">
+            <h1 class="hero-title" style="margin-bottom: 0;">Adam Golec</h1>
+            <div class="hero-photo-wrap">
+              <img src="adam.png" alt="Adam Golec" />
+            </div>
+          </div>
           <h1 class="hero-title">Adam Golec</h1>
           <p class="hero-claim">Projektuję grafiki, które przyciągają uwagę i zostają w pamięci.</p>
           <p class="hero-desc">
@@ -1656,19 +1706,27 @@
       Chętnie pomogę przy identyfikacji wizualnej, ilustracjach, retuszu lub projektach 3D. Napisz kilka słów o pomyśle, a wrócę z odpowiedzią.
     </p>
 
-    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; max-width: 820px; background: var(--surface, #141414); border: 1px solid var(--line, #262626); border-radius: 14px; padding: 26px 32px;">
-      <div style="display: flex; flex-direction: column; gap: 6px;">
-        <span style="font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted, #8e8c84);">E-mail</span>
-        <a href="mailto:adam.golec675@gmail.com" class="contact-email" id="emailAddress" style="font-family: var(--font-sans, 'Poppins', sans-serif); font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 600; color: var(--text, #f4f3ef); text-decoration: none;">adam.golec675@gmail.com</a>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; max-width: 820px; background: var(--surface, #141414); border: 1px solid var(--line, #262626); border-radius: 14px; padding: 26px 32px;">
+      <div style="display: flex; flex-wrap: wrap; gap: clamp(20px, 4vw, 48px);">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted, #8e8c84);">E-mail</span>
+          <a href="mailto:adam.golec675@gmail.com" class="contact-email" id="emailAddress" style="font-family: var(--font-sans, 'Poppins', sans-serif); font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 600; color: var(--text, #f4f3ef); text-decoration: none;">adam.golec675@gmail.com</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted, #8e8c84);">Telefon</span>
+          <a href="tel:+48780112027" class="contact-phone" id="phoneAddress" style="font-family: var(--font-sans, 'Poppins', sans-serif); font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 600; color: var(--accent, #ff4d00); text-decoration: none;">+48 780 112 027</a>
+        </div>
       </div>
 
-      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-        <a href="mailto:adam.golec675@gmail.com" style="display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 8px; background: var(--accent, #ff4d00); color: #0e0e0e; border: 1px solid var(--accent, #ff4d00); font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none;">Napisz wiadomość</a>
-        <button type="button" class="btn btn-sm" id="copyEmailBtn" style="display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 8px; background: transparent; color: var(--text, #f4f3ef); border: 1px solid var(--line-strong, #3a3a3a); font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 0.78rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer;">Kopiuj e-mail</button>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="mailto:adam.golec675@gmail.com" style="display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 8px; background: var(--accent, #ff4d00); color: #0e0e0e; border: 1px solid var(--accent, #ff4d00); font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 0.74rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none;">Napisz wiadomość</a>
+        <button type="button" class="btn btn-sm" id="copyEmailBtn" style="display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 8px; background: transparent; color: var(--text, #f4f3ef); border: 1px solid var(--line-strong, #3a3a3a); font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 0.74rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer;">Kopiuj e-mail</button>
+        <button type="button" class="btn btn-sm" id="copyPhoneBtn" style="display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 8px; background: transparent; color: var(--text, #f4f3ef); border: 1px solid var(--line-strong, #3a3a3a); font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 0.74rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer;">Kopiuj tel.</button>
       </div>
     </div>
   </div>
 </section>
+
 
 
 
@@ -2181,23 +2239,35 @@
         showToast('Pobrano works.json');
       }
 
-      /* ---- Kopiowanie e-maila ---- */
+            /* ---- Kopiowanie e-maila i telefonu ---- */
       els.copyEmailBtn.addEventListener('click', () => {
         const email = els.emailAddress.textContent.trim();
-        const ta = document.createElement('textarea');
-        ta.value = email;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('Skopiowano');
-        } catch {
-          showToast('Błąd kopiowania');
-        }
-        document.body.removeChild(ta);
+        navigator.clipboard.writeText(email)
+          .then(() => showToast('Skopiowano e-mail'))
+          .catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            document.execCommand('copy'); document.body.removeChild(ta);
+            showToast('Skopiowano e-mail');
+          });
       });
+
+      const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+      if (copyPhoneBtn) {
+        copyPhoneBtn.addEventListener('click', () => {
+          const phone = document.getElementById('phoneAddress').textContent.trim();
+          navigator.clipboard.writeText(phone)
+            .then(() => showToast('Skopiowano numer telefonu'))
+            .catch(() => {
+              const ta = document.createElement('textarea');
+              ta.value = phone; ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta); ta.select();
+              document.execCommand('copy'); document.body.removeChild(ta);
+              showToast('Skopiowano numer telefonu');
+            });
+        });
+      }
 
       /* ---- Scroll Reveal ---- */
       function initReveal() {

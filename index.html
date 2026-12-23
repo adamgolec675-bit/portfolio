@@ -2646,19 +2646,33 @@
           };
           reader.readAsDataURL(file);
         };
-        input.addEventListener('change', () => update(input.files[0] || null));
-        ['dragenter', 'dragover'].forEach((ev) => {
-          zone.addEventListener(ev, (e) => {
-            e.preventDefault();
-            zone.classList.add('dragover');
-          });
-        });
-        ['dragleave', 'drop'].forEach((ev) => {
-          zone.addEventListener(ev, (e) => {
-            e.preventDefault();
-            zone.classList.remove('dragover');
-          });
-        });
+        const handleFiles = (fileList) => {
+  const list = Array.from(fileList || []);
+  update(list[0] || null);
+  if (list.length > 1) {
+    textEl.textContent = `Wybrano ${list.length} plików (${list[0].name}...)`;
+  }
+};
+input.addEventListener('change', () => handleFiles(input.files));
+['dragenter', 'dragover'].forEach((ev) => {
+  zone.addEventListener(ev, (e) => {
+    e.preventDefault();
+    zone.classList.add('dragover');
+  });
+});
+['dragleave', 'drop'].forEach((ev) => {
+  zone.addEventListener(ev, (e) => {
+    e.preventDefault();
+    zone.classList.remove('dragover');
+  });
+});
+zone.addEventListener('drop', (e) => {
+  if (e.dataTransfer?.files?.length) {
+    input.files = e.dataTransfer.files;
+    handleFiles(e.dataTransfer.files);
+  }
+});
+
         zone.addEventListener('drop', (e) => {
           if (e.dataTransfer?.files?.length) {
             input.files = e.dataTransfer.files;

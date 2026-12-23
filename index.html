@@ -1408,6 +1408,58 @@
   opacity: 1;
   border-color: var(--accent);
 }
+/* Podgląd wielu plików (album) w dropzone */
+.dropzone-thumbs {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dropzone-thumb-item {
+  position: relative;
+  width: 68px;
+  height: 52px;
+  border: 1px solid var(--line-strong);
+  background: #0a0a0a;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.dropzone-thumb-item img,
+.dropzone-thumb-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dropzone-thumb-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  background: rgba(14, 14, 14, 0.92);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.dropzone-thumb-remove:hover {
+  background: var(--accent);
+  color: #0e0e0e;
+}
 
   </style>
 </head>
@@ -1720,6 +1772,7 @@
               <label for="localFile">Zdjęcie główne (lub PO)</label>
               <div class="dropzone" id="localDropzone">
                 <img id="localPreviewImg" class="dropzone-preview hidden" alt="" />
+                <div id="localThumbs" class="dropzone-thumbs hidden"></div>
                 <div class="dropzone-text" id="localDropText">Kliknij lub upuść plik graficzny</div>
                 <div class="dropzone-sub">JPG, PNG, WebP, GIF</div>
                 <input type="file" id="localFile" accept="image/*,video/mp4,video/webm,video/quicktime" multiple />
@@ -1826,6 +1879,7 @@
               <label for="ghFile">Zdjęcie główne (lub PO)</label>
               <div class="dropzone" id="ghDropzone">
                 <img id="ghPreviewImg" class="dropzone-preview hidden" alt="" />
+                <div id="ghThumbs" class="dropzone-thumbs hidden"></div>
                 <div class="dropzone-text" id="ghDropText">Kliknij lub upuść plik graficzny</div>
                 <div class="dropzone-sub">Plik trafi do folderu uploads/ w repozytorium</div>
                 <input type="file" id="ghFile" accept="image/*,video/mp4,video/webm,video/quicktime" multiple required />
@@ -2629,67 +2683,140 @@
       });
 
       /* ---- Dropzone helper ---- */
-      function setupDropzone(zone, input, previewImg, textEl) {
+           /* ---- Dropzone helper (wiele plików + usuwanie przed wysłaniem) ---- */
+      function setupDropzone(zone, input, previewImg, textEl, thumbsEl = null) {
         const defaultText = textEl.textContent;
-        const update = (file) => {
-          if (!file) {
+        let selectedFiles = [];
+
+        const syncInputFiles = () => {
+          const dt = new DataTransfer();
+          selectedFiles.forEach((f) => dt.items.add(f));
+          input.files = dt.files;
+        };
+
+        const renderPreview = () => {
+          if (!selectedFiles.length) {
             previewImg.src = '';
             previewImg.classList.add('hidden');
+            if (thumbsEl) {
+              thumbsEl.innerHTML = '';
+              thumbsEl.classList.add('hidden');
+            }
             textEl.textContent = defaultText;
             return;
           }
-          const reader = new FileReader();
-          reader.onload = () => {
-            previewImg.src = reader.result;
-            previewImg.classList.remove('hidden');
-            textEl.textContent = file.name;
-          };
-          reader.readAsDataURL(file);
+
+          if (thumbsEl) {
+            previewImg.classList.add('hidden');
+            thumbsEl.classList.remove('hidden');
+            thumbsEl.innerHTML = '';
+
+            selectedFiles.forEach((file, idx) => {
+              const item = document.createElement('div');
+              item.className = 'dropzone-thumb-item';
+              item.title = file.name;
+
+              const isVideo = file.type.startsWith('video/');
+              const mediaEl = document.createElement(isVideo ? 'video' : 'img');
+              mediaEl.src = URL.createObjectURL(file);
+              if (isVideo) {
+                mediaEl.muted = true;
+                mediaEl.playsInline = true;
+              }
+
+              const rmBtn = document.createElement('button');
+              rmBtn.type = 'button';
+              rmBtn.className = 'dropzone-thumb-remove';
+              rmBtn.textContent = '×';
+              rmBtn.setAttribute('aria-label', `Usuń ${file.name}`);
+              rmBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                selectedFiles.splice(idx, 1);
+                syncInputFiles();
+                renderPreview();
+              });
+
+              item.append(mediaEl, rmBtn);
+              thumbsEl.appendChild(item);
+            });
+
+            textEl.textContent =
+              selectedFiles.length === 1
+                ? selectedFiles[0].name
+                : `Wybrano ${selectedFiles.length} plików (kliknij, aby dodać więcej)`;
+          } else {
+            const reader = new FileReader();
+            reader.onload = () => {
+              previewImg.src = reader.result;
+              previewImg.classList.remove('hidden');
+              textEl.textContent = selectedFiles[0].name;
+            };
+            reader.readAsDataURL(selectedFiles[0]);
+          }
         };
-        const handleFiles = (fileList) => {
-  const list = Array.from(fileList || []);
-  update(list[0] || null);
-  if (list.length > 1) {
-    textEl.textContent = `Wybrano ${list.length} plików (${list[0].name}...)`;
-  }
-};
-input.addEventListener('change', () => handleFiles(input.files));
-['dragenter', 'dragover'].forEach((ev) => {
-  zone.addEventListener(ev, (e) => {
-    e.preventDefault();
-    zone.classList.add('dragover');
-  });
-});
-['dragleave', 'drop'].forEach((ev) => {
-  zone.addEventListener(ev, (e) => {
-    e.preventDefault();
-    zone.classList.remove('dragover');
-  });
-});
-zone.addEventListener('drop', (e) => {
-  if (e.dataTransfer?.files?.length) {
-    input.files = e.dataTransfer.files;
-    handleFiles(e.dataTransfer.files);
-  }
-});
+
+        const addFiles = (fileList) => {
+          const incoming = Array.from(fileList || []);
+          if (!incoming.length) return;
+          if (input.multiple) {
+            selectedFiles.push(...incoming);
+          } else {
+            selectedFiles = [incoming[0]];
+          }
+          syncInputFiles();
+          renderPreview();
+        };
+
+        input.addEventListener('change', () => addFiles(input.files));
+
+        ['dragenter', 'dragover'].forEach((ev) => {
+          zone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            zone.classList.add('dragover');
+          });
+        });
+
+        ['dragleave', 'drop'].forEach((ev) => {
+          zone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            zone.classList.remove('dragover');
+          });
+        });
 
         zone.addEventListener('drop', (e) => {
           if (e.dataTransfer?.files?.length) {
-            input.files = e.dataTransfer.files;
-            update(e.dataTransfer.files[0]);
+            addFiles(e.dataTransfer.files);
           }
         });
-        return () => update(null);
+
+        return () => {
+          selectedFiles = [];
+          syncInputFiles();
+          renderPreview();
+        };
       }
 
-      const resetLocalDrop = setupDropzone(els.localDropzone, els.localFile, els.localPreviewImg, els.localDropText);
+      const resetLocalDrop = setupDropzone(
+        els.localDropzone,
+        els.localFile,
+        els.localPreviewImg,
+        els.localDropText,
+        document.getElementById('localThumbs')
+      );
       const resetLocalBeforeDrop = setupDropzone(
         els.localBeforeDropzone,
         els.localBeforeFile,
         els.localBeforePreviewImg,
         els.localBeforeDropText
       );
-      const resetGhDrop = setupDropzone(els.ghDropzone, els.ghFile, els.ghPreviewImg, els.ghDropText);
+      const resetGhDrop = setupDropzone(
+        els.ghDropzone,
+        els.ghFile,
+        els.ghPreviewImg,
+        els.ghDropText,
+        document.getElementById('ghThumbs')
+      );
       const resetGhBeforeDrop = setupDropzone(
         els.ghBeforeDropzone,
         els.ghBeforeFile,

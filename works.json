@@ -1,5 +1,16 @@
 [
   {
+    "id": "w-1798039253758",
+    "title": "Pałac Mikołów-Mokre",
+    "category": "3D",
+    "year": "2026",
+    "description": "Model Pałacu Mikołów-Mokre wykonany w programie Blender na potrzeby pracy inżynierskiej.",
+    "image": "uploads/1798039253758-po.jpg",
+    "sha": "9292041a526d21ba793d2604fc837b7d31722723",
+    "beforeImage": "uploads/1798039253758-przed.jpg",
+    "beforeSha": "25d7356e7e80e26f84ce69e9fef2409c2ebff452"
+  },
+  {
     "id": "w-1798031242955",
     "title": "Kadr z filmu",
     "category": "Ilustracja",

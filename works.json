@@ -1,5 +1,14 @@
 [
   {
+    "id": "w-1798042427086",
+    "title": "Części ciała",
+    "category": "3D",
+    "year": "2025",
+    "description": "Części ciała wykonane w programie Blender na potrzeby zaliczenia przedmiotu \"grafika 3D\"",
+    "image": "uploads/1798042427086-czesci-ciala.png",
+    "sha": "bd3896124ed8a309f3479a7a6b3c8621e71f9d7e"
+  },
+  {
     "id": "w-1798042305767",
     "title": "Lampka biurowa",
     "category": "3D",

@@ -1,5 +1,14 @@
 [
   {
+    "id": "w-1798042617344",
+    "title": "Album",
+    "category": "Ilustracja",
+    "year": "2026",
+    "description": "Album o historii mojego zainteresowania zrobiony w całości w programie Photoshop.",
+    "image": "uploads/1798042617344-album-historia-pasji.png",
+    "sha": "6f0283e264fb36f60059cb7fd9f5162b969d8a88"
+  },
+  {
     "id": "w-1798042529755",
     "title": "Harmonogram wydarzenia",
     "category": "Ilustracja",

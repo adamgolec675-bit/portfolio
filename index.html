@@ -222,19 +222,20 @@
       z-index: 0;
     }
 
-    .hero-bg-photo {
+  .hero-bg-photo {
       position: absolute;
-      right: clamp(40px, 10vw, 180px);
+      right: clamp(0px, 6vw, 110px);
       bottom: 0;
-      width: min(760px, 60vw);
-      height: 100%;
+      height: 96%;
+      width: auto;
+      max-width: 58vw;
       object-fit: contain;
-      object-position: center bottom;
+      object-position: right bottom;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.92;
-      -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+      opacity: 0.95;
+      -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
     }
 
     .hero-grid {
@@ -242,8 +243,8 @@
       z-index: 2;
       width: 100%;
       display: grid;
-      grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.9fr);
-      gap: clamp(32px, 5vw, 64px);
+      grid-template-columns: minmax(0, 1.4fr) minmax(210px, 260px);
+      gap: clamp(24px, 4vw, 48px);
       align-items: end;
     }
 
@@ -259,12 +260,18 @@
         );
       }
       .hero-bg-photo {
+        height: auto;
         width: 420px;
+        max-width: none;
         right: -40px;
         opacity: 0.35;
       }
       .hero-grid {
         grid-template-columns: 1fr;
+      }
+      .hero-metrics {
+        justify-self: stretch;
+        max-width: none;
       }
     }
 
@@ -313,7 +320,10 @@
 
     /* Kompaktowy panel metryk po prawej */
     .hero-metrics {
+      justify-self: end;
       align-self: end;
+      width: 100%;
+      max-width: 245px;
       border: 1px solid var(--line);
       background: rgba(16, 16, 16, 0.72);
       backdrop-filter: blur(8px);
@@ -323,11 +333,11 @@
     }
 
     .metric-row {
-      padding: 18px 20px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .metric-row:last-child {
@@ -356,6 +366,7 @@
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
     }
+
 
 
     /* ==========================================================================

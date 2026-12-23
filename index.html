@@ -1493,17 +1493,25 @@
   transition: transform 0.3s ease;
 }
 
-.hero-photo-wrap:hover img {
-  transform: scale(1.15) rotate(2deg);
+    .hero { position: relative; overflow: hidden; }
+.hero-bg-photo {
+  position: absolute;
+  right: clamp(-30px, 2vw, 60px);
+  bottom: 0;
+  width: min(560px, 50vw);
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.78;
+  -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 52%, transparent 100%);
 }
-
-@media (max-width: 500px) {
-  .hero-title-row {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 14px;
-  }
-}
+.hero-grid { position: relative; z-index: 1; }
+.hero-metrics { background: rgba(20, 20, 20, 0.84); backdrop-filter: blur(8px); }
+@media (max-width: 900px) { .hero-bg-photo { width: 380px; right: -50px; opacity: 0.34; } }
+.works-more-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }
 
   </style>
 </head>
@@ -1530,16 +1538,12 @@
     <!-- ======================================================================
          2. SEKCJA HERO
          ====================================================================== -->
-    <section class="hero">
+     <section class="hero">
+      <img src="./adam.png?v=3" alt="" class="hero-bg-photo" aria-hidden="true" />
       <div class="container hero-grid">
         <div class="reveal">
-                   <span class="hero-label">PORTFOLIO GRAFICZNE / IDENTYFIKACJA / 3D / RETUSZ</span>
-          <div class="hero-title-row">
-            <h1 class="hero-title" style="margin-bottom: 0;">Adam Golec</h1>
-            <div class="hero-photo-wrap">
-              <img src="./adam.png?v=2" alt="Adam Golec" />
-            </div>
-          </div>
+          <span class="hero-label">PORTFOLIO GRAFICZNE / IDENTYFIKACJA / 3D / RETUSZ</span>
+          <h1 class="hero-title">Adam Golec</h1>
           <p class="hero-claim">Projektuję grafiki, które przyciągają uwagę i zostają w pamięci.</p>
           <p class="hero-desc">
             Zajmuję się grafiką komputerową - od ilustracji, logotypów i retuszu zdjęć, po projekty cyfrowe, materiały do druku i wizualizacje 3D.
@@ -1549,6 +1553,7 @@
             <a href="#kontakt" class="btn">Napisz do mnie</a>
           </div>
         </div>
+
 
 
         <aside class="hero-metrics reveal" aria-label="Podsumowanie profilu">
@@ -1630,6 +1635,10 @@
           </div>
           <div id="indexRows"></div>
         </div>
+<div id="worksMoreBar" class="works-more-bar hidden">
+  <button type="button" class="btn btn-accent btn-sm" id="loadMoreBtn">Załaduj więcej</button>
+  <button type="button" class="btn btn-sm" id="showAllBtn">Zobacz wszystkie</button>
+</div>
 
         <!-- Stan pusty -->
         <div id="emptyState" class="empty-state hidden">
@@ -2318,12 +2327,21 @@
         }
       }
 
-      function allWorks() {
+            function allWorks() {
+        const getTs = (w) => {
+          const m = String(w.id || '').match(/\d{10,}/);
+          return m ? Number(m[0]) : 0;
+        };
         return [
           ...state.local.map((w) => ({ ...w, _local: true })),
           ...state.remote.map((w) => ({ ...w, _local: false })),
-        ];
+        ].sort((a, b) => {
+          const yearDiff = (Number(b.year) || 0) - (Number(a.year) || 0);
+          if (yearDiff !== 0) return yearDiff;
+          return getTs(b) - getTs(a);
+        });
       }
+
 
       function renderFilters() {
         const items = allWorks();
@@ -3457,6 +3475,27 @@ if (videoEl) videoEl.pause();
         render();
         renderManageLists();
       }
+      let visibleLimit = 6;
+const moreBar = $('worksMoreBar');
+const applyLimit = () => {
+  const isGrid = state.view === 'grid';
+  const list = isGrid
+    ? els.gridView.querySelectorAll('.work-card')
+    : els.indexRows.querySelectorAll('.index-row');
+  list.forEach((el, i) => el.classList.toggle('hidden', i >= visibleLimit));
+  const rem = list.length - visibleLimit;
+  moreBar.classList.toggle('hidden', rem <= 0);
+  if (rem > 0) {
+    $('loadMoreBtn').textContent = `Załaduj więcej (+${Math.min(6, rem)})`;
+    $('showAllBtn').textContent = `Zobacz wszystkie (${list.length})`;
+  }
+};
+const origRender = render;
+render = () => { origRender(); applyLimit(); };
+$('loadMoreBtn').addEventListener('click', () => { visibleLimit += 6; applyLimit(); });
+$('showAllBtn').addEventListener('click', () => { visibleLimit = Infinity; applyLimit(); });
+els.filterBar.addEventListener('click', () => { visibleLimit = 6; });
+
 
       init();
     })();

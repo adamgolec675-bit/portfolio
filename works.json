@@ -1,5 +1,41 @@
 [
   {
+    "id": "w-1798045092043",
+    "title": "Projekt pokoju",
+    "category": "3D",
+    "year": "2025",
+    "description": "Wizualizacja 3D aranżacji wnętrza pokoju na poddaszu. Projekt skupia się na ergonomii pod skosami, zestawieniu neutralnej bazy z fioletowymi akcentami oraz miękkim świetle dziennym.",
+    "image": "uploads/1798045092043-1-pokoj5.png",
+    "sha": "ed9f2f8357a8efdcfa9109ae435f44172fc1a38a",
+    "media": [
+      {
+        "type": "image",
+        "src": "uploads/1798045092043-1-pokoj5.png",
+        "sha": "ed9f2f8357a8efdcfa9109ae435f44172fc1a38a"
+      },
+      {
+        "type": "image",
+        "src": "uploads/1798045092043-2-pokoj4.png",
+        "sha": "af697a226c4ecc824678bbe8290ebe9318328248"
+      },
+      {
+        "type": "image",
+        "src": "uploads/1798045092043-3-pokoj3.png",
+        "sha": "38752d75639601c2c9676e57202294e7ee823bd9"
+      },
+      {
+        "type": "image",
+        "src": "uploads/1798045092043-4-pokoj2.png",
+        "sha": "aac4a22a6826d5d1a8d09043711e6b5cf1893512"
+      },
+      {
+        "type": "image",
+        "src": "uploads/1798045092043-5-pokoj1.png",
+        "sha": "569864984eff9f6b0e4e50280195d1f11420c327"
+      }
+    ]
+  },
+  {
     "id": "w-1798044399851",
     "title": "Poroże kosmosu",
     "category": "Identyfikacja",

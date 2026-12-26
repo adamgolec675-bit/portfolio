@@ -1698,6 +1698,12 @@ body.light-mode .btn-accent {
   border-color: var(--accent, #ff4d00);
 }
 
+/* Robi miejsce na dole podglądu, żeby miniaturki nie zasłaniały opisu */
+#lightbox {
+  padding-bottom: calc(116px + env(safe-area-inset-bottom)) !important;
+  box-sizing: border-box;
+}
+
 /* Pasek miniaturek i licznik na dole podglądu */
 .lb-bottom-bar {
   position: fixed;
@@ -1710,9 +1716,13 @@ body.light-mode .btn-accent {
   align-items: center;
   gap: 8px;
   padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  background: rgba(8, 8, 8, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   pointer-events: auto;
 }
+
 .lb-counter {
   font-family: var(--font-mono, monospace);
   font-size: 0.72rem;
@@ -1748,6 +1758,19 @@ body.light-mode .btn-accent {
   opacity: 1;
   border-color: var(--accent, #ff4d00);
   transform: scale(1.06);
+}
+
+    body.light-mode .view-btn {
+  color: var(--text);
+  border-color: var(--line);
+}
+body.light-mode .view-btn.active {
+  background: var(--text);
+  color: #ffffff;
+}
+body.light-mode .filter-bar button.active,
+body.light-mode .filter-btn.active {
+  color: #ffffff;
 }
 
   </style>

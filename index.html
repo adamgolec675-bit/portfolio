@@ -1649,6 +1649,15 @@ body.light-mode {
   background: var(--bg);
   color: var(--text);
 }
+body.light-mode .nav {
+  background: rgba(244, 244, 242, 0.88);
+  border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+body.light-mode .nav .brand,
+body.light-mode .nav .nav-link,
+body.light-mode .theme-toggle {
+  color: var(--text);
+}
 body.light-mode .hero::before {
   background: radial-gradient(
     circle at 68% 42%,
@@ -1663,6 +1672,10 @@ body.light-mode .hero-metrics {
 body.light-mode .metric-row {
   border-bottom-color: rgba(0, 0, 0, 0.08);
 }
+body.light-mode .btn-accent {
+  color: #ffffff;
+}
+
 
 /* Przycisk przełącznika motywu */
 .theme-toggle {

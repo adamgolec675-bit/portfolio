@@ -1,5 +1,16 @@
 [
   {
+    "id": "w-1798326213406",
+    "title": "Garaż w lesie",
+    "category": "3D",
+    "year": "2024",
+    "description": "Nocny render 3D czerwonego Ferrari z włączonymi światłami, stojącego w wysokiej trawie przed ceglanym garażem.",
+    "image": "uploads/1798326213406-po.png",
+    "sha": "8efa38115857773efbae88c1bac97cd306f0e9bc",
+    "beforeImage": "uploads/1798326213406-przed.jpg",
+    "beforeSha": "cbd8d1aafc8099ac770de036b922672c67f9eadd"
+  },
+  {
     "id": "w-1798045534001",
     "title": "Plakat samochodowy Lexus",
     "category": "Ilustracja",

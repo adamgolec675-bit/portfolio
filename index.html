@@ -1626,6 +1626,20 @@
 @media (max-width: 900px) { .hero-bg-photo { width: 380px; right: -50px; opacity: 0.34; } }
 .works-more-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }
 
+    @media (hover: hover) and (pointer: fine) {
+  .lb-zoom-wrap {
+    overflow: hidden;
+  }
+  .lb-zoomable {
+    cursor: zoom-in;
+    transition: transform 0.15s ease-out;
+  }
+  .lb-zoomable.is-zoomed {
+    cursor: zoom-out;
+    transform: scale(2.2);
+  }
+}
+
   </style>
 </head>
 <body id="top">
@@ -1655,7 +1669,7 @@
       <img src="./adam.png?v=3" alt="" class="hero-bg-photo" aria-hidden="true" />
       <div class="container hero-grid">
         <div class="reveal">
-          <span class="hero-label">PORTFOLIO GRAFICZNE / IDENTYFIKACJA / 3D / RETUSZ</span>
+          <span class="hero-label">PORTFOLIO GRAFICZNE • IDENTYFIKACJA • 3D • RETUSZ</span>
           <h1 class="hero-title">Adam Golec</h1>
           <img src="./adam.png?v=3" alt="Adam Golec" class="hero-mobile-photo" />
           <p class="hero-claim">Projektuję grafiki, które przyciągają uwagę i zostają w pamięci.</p>
@@ -1678,7 +1692,7 @@
           </div>
           <div class="metric-row">
             <span class="metric-label">Obszar</span>
-            <span class="metric-value">Digital / Druk 3D / 3D</span>
+            <span class="metric-value">Digital • Druk 3D • 3D</span>
           </div>
           <div class="metric-row">
             <span class="metric-label">Wgrane prace</span>
@@ -1720,7 +1734,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-eyebrow">01 / Archiwum</span>
+            <span class="section-eyebrow">01 • Archiwum</span>
             <h2 class="section-title">Prace</h2>
           </div>
           <span class="section-counter" id="worksCounter">00 projektów</span>
@@ -1773,7 +1787,7 @@
     <section id="o-mnie" class="section">
       <div class="container about-grid reveal">
         <div>
-          <span class="section-eyebrow">02 / Profil</span>
+          <span class="section-eyebrow">02 • Profil</span>
           <h2 class="section-title" style="margin-bottom: 24px;">O mnie</h2>
           <p class="about-lead">
             Tworzę grafikę komputerową na potrzeby cyfrowe i do druku - projektuję logotypy, unikalne ilustracje, materiały wizualne oraz zajmuję się edycją i retuszem zdjęć.
@@ -1819,7 +1833,7 @@
          ====================================================================== -->
  <section id="kontakt" class="contact-section" style="padding: 96px 0 110px; border-top: 1px solid var(--line, #262626); border-bottom: 1px solid var(--line, #262626);">
   <div class="container contact-inner reveal">
-    <span class="section-eyebrow" style="color: var(--accent, #ff4d00); font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;">03 / Współpraca</span>
+    <span class="section-eyebrow" style="color: var(--accent, #ff4d00); font-family: var(--font-mono, 'IBM Plex Mono', monospace); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;">03 • Współpraca</span>
 
     <h2 class="contact-lead" style="font-family: var(--font-sans, 'Poppins', sans-serif); font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 700; line-height: 1.12; color: var(--text, #f4f3ef); margin: 14px 0 18px;">
       Szukasz grafika do projektu?<br>
@@ -3611,6 +3625,38 @@ $('loadMoreBtn').addEventListener('click', () => { visibleLimit += 6; applyLimit
 $('showAllBtn').addEventListener('click', () => { visibleLimit = Infinity; applyLimit(); });
 els.filterBar.addEventListener('click', () => { visibleLimit = 6; });
 
+const lbImg = document.querySelector('#lightbox img');
+if (lbImg && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const wrap = lbImg.parentElement;
+  wrap.classList.add('lb-zoom-wrap');
+  lbImg.classList.add('lb-zoomable');
+
+  const setOrigin = (e) => {
+    const r = wrap.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+    lbImg.style.transformOrigin = `${x}% ${y}%`;
+  };
+
+  const resetZoom = () => {
+    lbImg.classList.remove('is-zoomed');
+    lbImg.style.transformOrigin = 'center center';
+  };
+
+  lbImg.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const zoomed = lbImg.classList.toggle('is-zoomed');
+    if (zoomed) setOrigin(e);
+    else lbImg.style.transformOrigin = 'center center';
+  });
+
+  wrap.addEventListener('mousemove', (e) => {
+    if (lbImg.classList.contains('is-zoomed')) setOrigin(e);
+  });
+
+  lbImg.addEventListener('load', resetZoom);
+  wrap.addEventListener('mouseleave', resetZoom);
+}
 
       init();
     })();

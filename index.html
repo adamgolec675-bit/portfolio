@@ -1639,6 +1639,103 @@
     transform: scale(2.2);
   }
 }
+/* Tryb jasny (nadpisuje kolory strony) */
+body.light-mode {
+  --bg: #f4f4f2;
+  --surface: #ffffff;
+  --text: #141414;
+  --muted: #5a5a5a;
+  --line: rgba(0, 0, 0, 0.12);
+  background: var(--bg);
+  color: var(--text);
+}
+body.light-mode .hero::before {
+  background: radial-gradient(
+    circle at 68% 42%,
+    rgba(255, 77, 0, 0.14) 0%,
+    rgba(244, 244, 242, 0) 60%
+  );
+}
+body.light-mode .hero-metrics {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+body.light-mode .metric-row {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Przycisk przełącznika motywu */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.theme-toggle:hover {
+  border-color: var(--accent, #ff4d00);
+}
+
+/* Pasek miniaturek i licznik na dole podglądu */
+.lb-bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10020;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  pointer-events: auto;
+}
+.lb-counter {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+}
+.lb-thumbs {
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px 6px;
+  scrollbar-width: none;
+}
+.lb-thumbs::-webkit-scrollbar {
+  display: none;
+}
+.lb-thumb {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 8px;
+  opacity: 0.45;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s, border-color 0.15s;
+}
+.lb-thumb:hover {
+  opacity: 0.85;
+}
+.lb-thumb.is-active {
+  opacity: 1;
+  border-color: var(--accent, #ff4d00);
+  transform: scale(1.06);
+}
 
   </style>
 </head>
@@ -1646,7 +1743,7 @@
   <!-- ======================================================================
        1. GÓRNY PASEK NAWIGACJI
        ====================================================================== -->
-  <header class="nav">
+   <header class="nav">
     <div class="container nav-inner">
       <a href="#top" class="brand">
         <span class="status-dot" aria-hidden="true"></span>
@@ -1656,10 +1753,12 @@
         <a href="#prace" class="nav-link">Prace</a>
         <a href="#o-mnie" class="nav-link hide-sm">O mnie</a>
         <a href="#kontakt" class="nav-link">Kontakt</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Przełącz motyw">Jasny</button>
         <button type="button" class="nav-admin-btn hidden" id="navAdminBtn" title="Skrót: Shift + A">Zarządzaj</button>
       </nav>
     </div>
   </header>
+
 
   <main>
     <!-- ======================================================================
@@ -1688,7 +1787,7 @@
         <aside class="hero-metrics reveal" aria-label="Podsumowanie profilu">
           <div class="metric-row">
             <span class="metric-label">Narzędzia</span>
-            <span class="metric-value">Adobe Photoshop / Blender</span>
+            <span class="metric-value">Adobe Photoshop • Blender</span>
           </div>
           <div class="metric-row">
             <span class="metric-label">Obszar</span>
@@ -3657,6 +3756,127 @@ if (lbImg && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   lbImg.addEventListener('load', resetZoom);
   wrap.addEventListener('mouseleave', resetZoom);
 }
+
+      document.addEventListener('keydown', (e) => {
+  const lb = document.getElementById('lightbox');
+  if (!lb || lb.classList.contains('hidden')) return;
+
+  if (e.key === 'Escape') {
+    const closeBtn = lb.querySelector('#lbClose, .lb-close, [data-close]');
+    if (closeBtn) closeBtn.click();
+    else lb.classList.add('hidden');
+  } else if (e.key === 'ArrowRight') {
+    const nextBtn = lb.querySelector('#lbNext, .lb-next, [data-next]');
+    if (nextBtn) nextBtn.click();
+  } else if (e.key === 'ArrowLeft') {
+    const prevBtn = lb.querySelector('#lbPrev, .lb-prev, [data-prev]');
+    if (prevBtn) prevBtn.click();
+  }
+});
+
+      // --- 1. Przełącznik jasny / ciemny (z zapamiętaniem wyboru) ---
+(function () {
+  const btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  const saved = localStorage.getItem('portfolio_theme');
+  const apply = (light) => {
+    document.body.classList.toggle('light-mode', light);
+    btn.textContent = light ? 'Ciemny' : 'Jasny';
+  };
+  apply(saved === 'light');
+  btn.addEventListener('click', () => {
+    const isLight = !document.body.classList.contains('light-mode');
+    localStorage.setItem('portfolio_theme', isLight ? 'light' : 'dark');
+    apply(isLight);
+  });
+})();
+
+// --- 2. Swipe na telefonie w podglądzie (#lightbox) ---
+(function () {
+  const lb = document.getElementById('lightbox');
+  if (!lb) return;
+  let startX = 0;
+  let startY = 0;
+
+  lb.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+
+  lb.addEventListener('touchend', (e) => {
+    if (e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+
+    const sel = dx < 0 ? '#lbNext, .lb-next, [data-next]' : '#lbPrev, .lb-prev, [data-prev]';
+    const targetBtn = lb.querySelector(sel);
+    if (targetBtn) targetBtn.click();
+  }, { passive: true });
+})();
+
+// --- 3. Pasek miniaturek i licznik na dole podglądu ---
+(function () {
+  const lb = document.getElementById('lightbox');
+  if (!lb) return;
+  const mainImg = lb.querySelector('img');
+  if (!mainImg) return;
+
+  const bar = document.createElement('div');
+  bar.className = 'lb-bottom-bar';
+  const counter = document.createElement('div');
+  counter.className = 'lb-counter';
+  const strip = document.createElement('div');
+  strip.className = 'lb-thumbs';
+  bar.appendChild(counter);
+  bar.appendChild(strip);
+  lb.appendChild(bar);
+
+  const isVisible = () => {
+    const st = window.getComputedStyle(lb);
+    return !lb.classList.contains('hidden') && st.display !== 'none' && st.visibility !== 'hidden';
+  };
+
+  const getGalleryThumbs = () => {
+    const imgs = [...document.querySelectorAll('#prace img, .gallery img, .grid img')];
+    return imgs.filter((img) => img.currentSrc || img.src);
+  };
+
+  const syncBar = () => {
+    if (!isVisible()) return;
+    const imgs = getGalleryThumbs();
+    if (!imgs.length) return;
+
+    const curSrc = mainImg.currentSrc || mainImg.src;
+    const activeIdx = imgs.findIndex((img) => (img.currentSrc || img.src) === curSrc);
+
+    counter.textContent = activeIdx >= 0 ? `${activeIdx + 1} / ${imgs.length}` : `${imgs.length} prac`;
+
+    strip.innerHTML = '';
+    imgs.forEach((img, idx) => {
+      const t = document.createElement('img');
+      t.src = img.currentSrc || img.src;
+      t.alt = img.alt || '';
+      t.className = 'lb-thumb' + (idx === activeIdx ? ' is-active' : '');
+      t.addEventListener('click', (e) => {
+        e.stopPropagation();
+        img.click();
+      });
+      strip.appendChild(t);
+    });
+
+    const activeEl = strip.querySelector('.is-active');
+    if (activeEl) {
+      activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  };
+
+  mainImg.addEventListener('load', syncBar);
+  const obs = new MutationObserver(syncBar);
+  obs.observe(lb, { attributes: true, attributeFilter: ['class', 'style'] });
+})();
+
 
       init();
     })();

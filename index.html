@@ -1778,13 +1778,14 @@ body.light-mode .filter-btn.active {
   color: #ffffff;
 }
 
-    @media (max-width: 768px) {
-  #lightbox {
+ @media (max-width: 768px) {
+  #lightbox:not(.hidden) {
     display: block !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
     padding-bottom: calc(120px + env(safe-area-inset-bottom)) !important;
   }
+
 
   .lightbox-stage {
     flex: none !important;

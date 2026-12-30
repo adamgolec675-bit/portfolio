@@ -1778,6 +1778,42 @@ body.light-mode .filter-btn.active {
   color: #ffffff;
 }
 
+    @media (max-width: 768px) {
+  #lightbox {
+    display: block !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(120px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .lightbox-stage {
+    flex: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 64px 12px 14px !important;
+  }
+
+  .lightbox-stage > img,
+  .lightbox-stage > video {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 60vh !important;
+    object-fit: contain;
+  }
+
+  .ba-container.ba-lightbox {
+    width: 100% !important;
+    height: 46vh !important;
+    max-height: 60vh !important;
+  }
+
+  .lightbox-bar {
+    padding: 14px 16px 20px !important;
+    gap: 14px !important;
+  }
+}
+
   </style>
 </head>
 <body id="top">
